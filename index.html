@@ -44,7 +44,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .growth{transform:scale(1.25);display:flex;flex-direction:column;align-items:center;gap:6px;perspective:420px;width:180px}.arrows{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#E5E5E5;height:44px;align-items:flex-end;margin-bottom:4px}.arrows span{animation:rise 2.4s ease-in-out infinite}.arrows span:nth-child(2){animation-delay:.4s}.arrows span:nth-child(3){animation-delay:.8s}@keyframes rise{0%,100%{transform:translateY(4px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
-.mini{position:fixed;left:0;top:0;width:76px;height:114px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.pet{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.mini{position:fixed;left:0;top:0;width:76px;height:114px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.pet{width:100%;height:100%;display:block;overflow:visible}
 .mini.land .pet{animation:land .26s ease-out}@keyframes land{40%{transform:scale(1.1,.86)}}.portrait.pop{animation:none;filter:brightness(1.25);transition:filter .6s}.mini.jump .pet{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}@keyframes jump{0%{transform:scale(.3)}45%{transform:scale(1.12) translateY(-40px)}100%{transform:scale(1)}}
 .fp{position:fixed;left:0;top:0;width:6px;height:3px;border-radius:50%;background:#bdbdbd;opacity:0;pointer-events:none;z-index:59}.fp.go{animation:fpf 2.6s ease-out forwards}@keyframes fpf{0%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
@@ -66,42 +66,37 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 </svg>
 
 <div class="fps" aria-hidden="true"><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span></div>
-<div class="mini" aria-hidden="true"><svg class="pet" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-<defs>
-<radialGradient id="pSkin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2e2e2"/><stop offset=".7" stop-color="#bdbdbd"/><stop offset="1" stop-color="#9c9c9c"/></radialGradient>
-<linearGradient id="pHood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".55" stop-color="#3e3e3e"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient>
-<linearGradient id="pHoodD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#262626"/></linearGradient>
-<linearGradient id="pJeans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#6c6c6c"/></linearGradient>
-<linearGradient id="pHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#363636"/></linearGradient>
-<linearGradient id="pShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
-</defs>
-<ellipse class="pshadow" cx="50" cy="147" rx="21" ry="3" fill="#000" fill-opacity=".35" stroke="none"/>
-<g class="pbody">
-<g class="parmB"><path d="M33 77 Q27 89 27 101 L35 101 Q36 90 40 79 Z" fill="url(#pHoodD)"/><path d="M26.5 100 h9 v4.5 h-9 Z" fill="#2a2a2a"/><circle cx="31" cy="108" r="4.6" fill="url(#pSkin)"/></g>
-<g class="plegB"><path d="M40 106 L39 135 L49 135 L50 106 Z" fill="url(#pJeans)"/><path d="M38.5 133 h11 v3.5 h-11 Z" fill="#5e5e5e"/><path d="M37 137 Q35 146 41 146 L52 146 Q55 141 49 137 Z" fill="url(#pShoe)"/><path d="M36.5 143.5 L53 143.5" stroke-width="1.4"/></g>
-<path d="M38 71 C40 62 60 62 62 71 C58 76 42 76 38 71 Z" fill="#262626"/>
-<path d="M30 78 C31 71 40 68.5 50 68.5 C60 68.5 69 71 70 78 L72 107 C72 112 66 113 50 113 C34 113 28 112 28 107 Z" fill="url(#pHood)"/>
-<path d="M33 80 Q31.5 93 31.5 106" fill="none" stroke="#7a7a7a" stroke-width="1.6"/>
-<path d="M28.6 106 C34 109 66 109 71.4 106 L72 108.5 C72 112 66 113 50 113 C34 113 28 112 28 108.5 Z" fill="#2c2c2c"/>
-<path d="M37 95 Q50 91 63 95 L65 104 Q50 107 35 104 Z" fill="#333" stroke-width="1.8"/>
-<path d="M46.5 73 L45.5 86 M54 73 L55 86" stroke="#e8e8e8" stroke-width="1.5"/><circle cx="45.4" cy="87.5" r="1.4" fill="#e8e8e8" stroke-width="1"/><circle cx="55.1" cy="87.5" r="1.4" fill="#e8e8e8" stroke-width="1"/>
-<g class="plegF"><path d="M50 106 L51 135 L61 135 L61 106 Z" fill="url(#pJeans)"/><path d="M50.5 133 h11 v3.5 h-11 Z" fill="#5e5e5e"/><path d="M50 137 Q48 146 54 146 L66 146 Q69 141 62 137 Z" fill="url(#pShoe)"/><path d="M49.5 143.5 L67 143.5" stroke-width="1.4"/></g>
-<g class="phead">
-<path d="M45.5 63 h9 v8 h-9 Z" fill="#a6a6a6"/>
-<ellipse cx="26.5" cy="45" rx="3.8" ry="5.6" fill="url(#pSkin)"/>
-<ellipse cx="74" cy="45" rx="3.8" ry="5.6" fill="url(#pSkin)"/>
-<path d="M50 15.5 C66 15.5 74 27 74 42 C74 56.5 65.5 66.5 51 67 C37 67 27.5 57.5 27 44 C26.5 29 35 15.5 50 15.5 Z" fill="url(#pSkin)"/>
-<path d="M28 42 C25.5 23 36.5 11 51.5 11 C67.5 11 77.5 22 75 39 C72.5 31 67 27 61.5 27.5 C63 31.5 60.5 33.5 56.5 30.5 C53.5 34.5 47 33.5 46 29.5 C42 33.5 36.5 33 34 30 C31.5 33.5 29.5 37 28 42 Z" fill="url(#pHair)"/>
-<path d="M40 16 Q44 22 43 27 M53 14 Q58 20 57 26 M64 18 Q69 23 69 30" fill="none" stroke="#2a2a2a" stroke-width="1.3"/>
-<ellipse cx="38" cy="53" rx="4" ry="2.4" fill="#cfcfcf" stroke="none" opacity=".7"/><ellipse cx="63" cy="53" rx="4" ry="2.4" fill="#cfcfcf" stroke="none" opacity=".7"/>
-<g class="pbrows"><path d="M37 36.5 Q42 34 46.5 36.2" fill="none" stroke-width="1.9"/><path d="M54.5 36.2 Q59 34 64 36.5" fill="none" stroke-width="1.9"/></g>
-<g class="peyes"><ellipse cx="42" cy="43.5" rx="4.2" ry="5" fill="#fff" stroke-width="1.6"/><ellipse cx="59" cy="43.5" rx="4.2" ry="5" fill="#fff" stroke-width="1.6"/><circle class="ppup" cx="42.8" cy="44.2" r="2.6" fill="#1a1a1a" stroke="none"/><circle class="ppup" cx="59.8" cy="44.2" r="2.6" fill="#1a1a1a" stroke="none"/><circle cx="43.8" cy="43" r=".9" fill="#fff" stroke="none"/><circle cx="60.8" cy="43" r=".9" fill="#fff" stroke="none"/></g>
-<path d="M51 46.5 Q53.5 51 50.5 52.5" fill="none" stroke-width="1.4"/>
-<path class="pmouthN" d="M46 57.5 Q50.5 58.6 55 57.4" fill="none" stroke-width="1.7"/>
-<g class="pmouthS" style="display:none"><path d="M43.5 55.5 Q50.5 64.5 57.5 55.5 Z" fill="#2a2a2a" stroke-width="1.7"/><path d="M45 56.3 Q50.5 59.2 56 56.3 Z" fill="#fff" stroke="none"/></g>
-<path d="M33 24 Q30 32 31 40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+<div class="mini" aria-hidden="true"><svg class="pet" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="pGrain" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".5" intercept=".62"/><feFuncG type="linear" slope=".5" intercept=".62"/><feFuncB type="linear" slope=".5" intercept=".62"/></feComponentTransfer><feComposite in="g2" in2="SourceGraphic" operator="in" result="gr"/><feBlend in="SourceGraphic" in2="gr" mode="multiply"/></filter></defs>
+<ellipse class="pshadow" cx="50" cy="148" rx="17" ry="2.4" fill="#000" fill-opacity=".45"/>
+<g filter="url(#pGrain)">
+<g class="parmB"><path class="pl" d="" fill="none" stroke="#8a8a8a" stroke-width="7.4"/><circle class="ph" r="3.5" fill="#c9c9c9"/></g>
+<g class="plegB"><path class="pl" d="" fill="none" stroke="#4d4d4d" stroke-width="9.6"/><g class="pf"><path d="M-4.5 -2.5 L7 -2.5 Q13.5 -2 13.5 2.2 L13.5 4.2 L-5 4.2 Q-6 0.5 -4.5 -2.5 Z" fill="#cfcfcf"/><path d="M-5 4.2 L13.5 4.2" stroke="#8f8f8f" stroke-width="1.8" fill="none"/></g></g>
+<g class="plegF"><path class="pl" d="" fill="none" stroke="#6f6f6f" stroke-width="9.6"/><g class="pf"><path d="M-4.5 -2.5 L7 -2.5 Q13.5 -2 13.5 2.2 L13.5 4.2 L-5 4.2 Q-6 0.5 -4.5 -2.5 Z" fill="#f3f3f3"/><path d="M-5 4.2 L13.5 4.2" stroke="#b4b4b4" stroke-width="1.8" fill="none"/><path d="M1 -2 L4 1.2 M4.5 -2.2 L7.2 0.8" stroke="#b4b4b4" stroke-width="1" fill="none"/></g></g>
+<g class="ptorso">
+<path d="M38.5 71 Q40 63 50 62 Q60.5 62 63 68.5 L65.5 98.5 Q57 102.5 48 102 Q39.5 101.5 37 98.5 Z" fill="#c2c2c2"/>
+<path d="M38.5 71 Q40 66 44 64.5 L42 99.5 Q39 100.5 37 98.5 Z" fill="#acacac"/>
+<path d="M37.2 72 Q32 61 40.5 57.5 Q47 56 50.5 62.5 Q43 63 37.2 72 Z" fill="#a3a3a3"/>
+<path d="M51 85.5 L64.2 85.5 L64.8 95.5 L52.5 95.8 Z" fill="#b1b1b1"/>
+<path d="M37 96 Q50 99.8 65.4 96.8 L65.5 99.2 Q57 103.2 48 102.8 Q39.5 102.3 37 99 Z" fill="#a6a6a6"/>
+<g class="pstr"><path d="M56 66 L56.6 78.5 M59.6 65.4 L60.6 77.5" stroke="#f2f2f2" stroke-width="1.2" fill="none"/><circle cx="56.6" cy="79" r="1" fill="#f2f2f2"/><circle cx="60.6" cy="78" r="1" fill="#f2f2f2"/></g>
 </g>
-<g class="parmF"><path d="M67 77 Q73 89 73 101 L65 101 Q64 90 60 79 Z" fill="url(#pHood)"/><path d="M64.5 100 h9 v4.5 h-9 Z" fill="#2a2a2a"/><circle cx="69" cy="108" r="4.6" fill="url(#pSkin)"/></g>
+<g class="phead">
+<path d="M48.5 55 h7 v9.5 h-7 Z" fill="#d2d2d2"/>
+<ellipse cx="52.5" cy="41.5" rx="15.6" ry="16.6" fill="#ececec"/>
+<path d="M52.5 58 Q62 58 66.5 50.5 Q63 56.5 53 56.6 Z" fill="#d9d9d9"/>
+<ellipse cx="43.3" cy="44" rx="3.2" ry="4.4" fill="#d6d6d6"/><path d="M43.6 42.3 Q45 44 43.6 45.8" stroke="#b9b9b9" stroke-width="1" fill="none"/>
+<path d="M36.6 46 C33.4 29 42.5 22.6 54 23 C64.5 23.4 70.6 29.4 68.6 37.8 C65.2 33.4 59.3 32.3 53.5 34.6 C51.6 31 47.5 31.5 46 36.2 C44.8 39.4 44.2 41 44.6 43.2 C42 41.5 40.3 41.8 39.9 46.6 Z" fill="#2c2c2c"/>
+<path class="ptuft" d="M50 24.5 Q52.5 15.5 60 17.6 Q55.5 20 56.8 25.2 Z" fill="#2c2c2c"/>
+<path d="M57 26.8 Q62 26.4 65.5 30" stroke="#4a4a4a" stroke-width="1.1" fill="none"/>
+<g class="pbrows"><path d="M53.2 37.4 Q56 36.2 58.8 37" stroke="#2c2c2c" stroke-width="1.7" fill="none"/><path d="M62.6 36.9 Q64.6 36.3 66.4 37.4" stroke="#2c2c2c" stroke-width="1.5" fill="none"/></g>
+<g class="peyes"><ellipse cx="56.2" cy="43" rx="2.1" ry="2.9" fill="#1b1b1b"/><ellipse cx="64.6" cy="43" rx="1.8" ry="2.7" fill="#1b1b1b"/><circle cx="56.9" cy="42" r=".7" fill="#fff"/><circle cx="65.2" cy="42" r=".6" fill="#fff"/></g>
+<path d="M67.6 44 Q70.8 47.2 67.2 48.6" stroke="#b5b5b5" stroke-width="1.4" fill="none"/>
+<ellipse cx="60.5" cy="49.3" rx="2.6" ry="1.4" fill="#d4d4d4"/>
+<path class="pmouthN" d="M59.6 52.6 Q62.3 53.3 64.9 52.3" stroke="#383838" stroke-width="1.5" fill="none"/>
+<path class="pmouthS" style="display:none" d="M58.4 51.2 Q62 56.8 66.2 51 Z" fill="#383838"/>
+</g>
+<g class="parmF"><path class="pl" d="" fill="none" stroke="#b6b6b6" stroke-width="7.4"/><circle class="ph" r="3.6" fill="#e2e2e2"/></g>
 </g>
 </svg></div>
 <div class="wrap" style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; font-size: 15px">
@@ -232,29 +227,58 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 
 </div>
 <script>(function(){var self={_build3d:function(svg){
-    const q = (s) => svg.querySelector(s);
-    const legF = q('.plegF'), legB = q('.plegB'), armF = q('.parmF'), armB = q('.parmB'), head = q('.phead'), body = q('.pbody'), eyes = q('.peyes'), mN = q('.pmouthN'), mS = q('.pmouthS'), sh = q('.pshadow');
-    const rot = (el, a, cx, cy) => el.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' ' + cx + ' ' + cy + ')');
-    let ph = 0, tt = 0, blinkAt = 60, sm = null;
+    const q = (sel) => svg.querySelector(sel);
+    const lF = q('.plegF'), lB = q('.plegB'), aF = q('.parmF'), aB = q('.parmB'), torso = q('.ptorso'), head = q('.phead'), eyes = q('.peyes'), mN = q('.pmouthN'), mS = q('.pmouthS'), sh = q('.pshadow'), str = q('.pstr'), tuft = q('.ptuft');
+    const parts = (g) => ({ g: g, p: g.querySelector('.pl'), f: g.querySelector('.pf'), h: g.querySelector('.ph') });
+    const LF = parts(lF), LB = parts(lB), AF = parts(aF), AB = parts(aB);
+    const R = Math.PI / 180, HX = 50, HY = 96, T1 = 24, T2 = 24, U1 = 14, U2 = 12.5;
+    const step = (x, y, a, l) => [x + Math.sin(a * R) * l, y + Math.cos(a * R) * l];
+    const leg = (o, th, kb) => {
+      const k = step(HX, HY, th, T1), sn = th - kb, an = step(k[0], k[1], sn, T2);
+      const fa = Math.max(-16, Math.min(72, -sn * 0.8 - 4));
+      return { o: o, d: 'M' + HX + ' ' + HY + 'L' + k[0].toFixed(2) + ' ' + k[1].toFixed(2) + 'L' + an[0].toFixed(2) + ' ' + an[1].toFixed(2), ax: an[0], ay: an[1], fa: fa, low: an[1] + 4.2 * Math.cos(fa * R) + 13 * Math.max(0, Math.sin(fa * R)) };
+    };
+    const arm = (o, sx, sy, ua, eb) => { const e = step(sx, sy, ua, U1), w = step(e[0], e[1], ua + eb, U2); o.p.setAttribute('d', 'M' + sx + ' ' + sy + 'L' + e[0].toFixed(2) + ' ' + e[1].toFixed(2) + 'L' + w[0].toFixed(2) + ' ' + w[1].toFixed(2)); o.h.setAttribute('cx', w[0].toFixed(2)); o.h.setAttribute('cy', w[1].toFixed(2)); };
+    let ph = 0, tt = 0, blinkAt = 70, sm = null, lean = 0, bobS = 0, strA = 0, run = 0;
     const frame = (moving, air, dir, smile, spd) => {
       svg.style.transform = 'scaleX(' + dir + ')';
       if (sm !== smile) { sm = smile; mN.style.display = smile ? 'none' : ''; mS.style.display = smile ? '' : 'none'; }
       tt++;
-      if (tt === blinkAt) eyes.setAttribute('transform', 'translate(0 43.5) scale(1 .12) translate(0 -43.5)');
-      if (tt === blinkAt + 7) { eyes.removeAttribute('transform'); blinkAt = tt + 120 + Math.floor(Math.random() * 160); }
+      if (tt === blinkAt) eyes.setAttribute('transform', 'translate(0 43) scale(1 .1) translate(0 -43)');
+      if (tt === blinkAt + 6) { eyes.removeAttribute('transform'); blinkAt = tt + 110 + Math.floor(Math.random() * 170); }
+      run += ((moving ? 1 : 0) - run) * 0.18;
+      let thF, kF, thB, kB, uF, eF, uB, eB, ln, nod;
       if (air) {
-        rot(legF, -32, 55.5, 107); rot(legB, 22, 45, 107); rot(armF, -70, 65, 78); rot(armB, -50, 35, 78);
-        body.setAttribute('transform', ''); rot(head, -4, 50, 68); sh.setAttribute('rx', 14);
-      } else if (moving) {
-        ph += 0.2 + Math.min(spd, 40) * 0.008; const s = Math.sin(ph);
-        rot(legF, s * 28, 55.5, 107); rot(legB, -s * 28, 45, 107); rot(armF, -s * 34, 65, 78); rot(armB, s * 34, 35, 78);
-        body.setAttribute('transform', 'translate(0 ' + (-Math.abs(Math.cos(ph)) * 3.2).toFixed(2) + ') rotate(4 50 140)');
-        rot(head, Math.sin(ph) * 3, 50, 68); sh.setAttribute('rx', 21 - Math.abs(Math.cos(ph)) * 3);
+        thF = 48; kF = 88; thB = -22; kB = 62; uF = 70; eF = 45; uB = -65; eB = 35; ln = 4; nod = -4;
       } else {
-        rot(legF, 0, 55.5, 107); rot(legB, 0, 45, 107); rot(armF, Math.sin(tt * 0.04) * 3, 65, 78); rot(armB, -Math.sin(tt * 0.04) * 3, 35, 78);
-        body.setAttribute('transform', 'translate(0 ' + (Math.sin(tt * 0.05) * 0.7).toFixed(2) + ')'); rot(head, Math.sin(tt * 0.03) * 2.5, 50, 68); sh.setAttribute('rx', 21);
+        ph += moving ? 0.17 + Math.min(spd, 30) * 0.007 : 0;
+        const s = Math.sin(ph), c = Math.cos(ph), r = run, idle = Math.sin(tt * 0.045);
+        const bend = (cc) => 13 + 74 * Math.pow((1 + cc) / 2, 1.6);
+        thF = r * 33 * s + (1 - r) * 5; kF = r * bend(c) + (1 - r) * 4;
+        thB = -r * 33 * s - (1 - r) * 4; kB = r * bend(-c) + (1 - r) * 4;
+        uF = -r * 40 * s + (1 - r) * (5 + idle * 2); eF = r * (78 + 10 * s) + (1 - r) * 14;
+        uB = r * 40 * s + (1 - r) * (-5 - idle * 2); eB = r * (78 - 10 * s) + (1 - r) * 12;
+        ln = r * (7 + Math.min(spd, 30) * 0.12); nod = r * 2.2 * Math.sin(2 * ph - 0.6) + (1 - r) * idle * 1.2;
       }
+      lean += (ln - lean) * 0.2;
+      const gF = leg(LF, thF, kF), gB = leg(LB, thB, kB);
+      let bob = air ? -4 : 147.6 - Math.max(gF.low, gB.low);
+      if (!air && !moving) bob += Math.sin(tt * 0.045) * 0.35;
+      bobS += (bob - bobS) * (air ? 0.3 : 0.6);
+      const by = bobS.toFixed(2);
+      [gF, gB].forEach((g) => { g.o.p.setAttribute('d', g.d); g.o.g.setAttribute('transform', 'translate(0 ' + by + ')'); g.o.f.setAttribute('transform', 'translate(' + g.ax.toFixed(2) + ' ' + g.ay.toFixed(2) + ') rotate(' + g.fa.toFixed(1) + ')'); });
+      const ub = 'translate(0 ' + by + ') rotate(' + lean.toFixed(2) + ' ' + HX + ' ' + HY + ')';
+      torso.setAttribute('transform', ub); aF.setAttribute('transform', ub); aB.setAttribute('transform', ub);
+      arm(AF, 56, 69, uF, eF); arm(AB, 46.5, 69, uB, eB);
+      head.setAttribute('transform', ub + ' rotate(' + (nod - lean * 0.45).toFixed(2) + ' 52 60)');
+      const sa = air ? -35 : -lean * 1.3 + run * 9 * Math.sin(2 * ph - 1.4);
+      strA += (sa - strA) * 0.25;
+      str.setAttribute('transform', 'rotate(' + strA.toFixed(1) + ' 58 66)');
+      tuft.setAttribute('transform', 'rotate(' + (air ? -14 : -run * 7 * Math.sin(2 * ph - 1.1)).toFixed(1) + ' 53 25)');
+      const lift = air ? 0.55 : 1 - Math.max(0, -bobS) * 0.05;
+      sh.setAttribute('rx', (17 * lift).toFixed(1)); sh.setAttribute('fill-opacity', (0.45 * lift).toFixed(2));
     };
+    frame(false, false, 1, false, 0);
     return { frame: frame };}};
     const d = document, w = window;
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
