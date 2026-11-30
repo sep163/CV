@@ -31,7 +31,7 @@ a{color:#E5E5E5;text-decoration-color:rgba(229,229,229,.4);text-underline-offset
 .tx{margin:0;font-size:16px;line-height:1.6;color:#D4D4D4}.ul{margin:0;padding-left:18px;font-size:16px;line-height:1.6;color:#D4D4D4}.ul li{margin-bottom:6px}
 .chips{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 10px;border-radius:6px;background:#222222;color:#CFCFCF}
 .curve{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 6s cubic-bezier(.4,0,.2,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
-.portrait{animation:reveal 3.2s cubic-bezier(.4,0,.2,1) .3s both}@keyframes reveal{from{clip-path:inset(0 0 100% 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+.portrait{transition:filter .6s;animation:reveal 3.2s cubic-bezier(.4,0,.2,1) .3s both}@keyframes reveal{from{clip-path:inset(0 0 100% 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 @supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}@keyframes rv{from{opacity:0;transform:translateY(28px)}}
 .card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:#1C1C1C;border:1px solid #262626;border-radius:16px;padding:24px 28px;text-decoration:none;transition:background .25s,border-color .25s}.card:hover{background:#202020;border-color:#333333}
 @media (prefers-reduced-motion:reduce){.curve,.portrait,.ico,.beam,.glow,.rv,.feed,.g3d,.arrows span,.flow,.np,.rub{animation:none !important;stroke-dashoffset:0}}
@@ -45,7 +45,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
 .mini{position:fixed;left:0;top:0;width:76px;height:114px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.pet{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
-.mini.jump .pet{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}@keyframes jump{0%{transform:scale(.3)}45%{transform:scale(1.12) translateY(-40px)}100%{transform:scale(1)}}
+.mini.land .pet{animation:land .26s ease-out}@keyframes land{40%{transform:scale(1.1,.86)}}.portrait.pop{animation:none;filter:brightness(1.25);transition:filter .6s}.mini.jump .pet{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}@keyframes jump{0%{transform:scale(.3)}45%{transform:scale(1.12) translateY(-40px)}100%{transform:scale(1)}}
 .fp{position:fixed;left:0;top:0;width:6px;height:3px;border-radius:50%;background:#bdbdbd;opacity:0;pointer-events:none;z-index:59}.fp.go{animation:fpf 2.6s ease-out forwards}@keyframes fpf{0%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
 </style>
@@ -259,35 +259,67 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
     const d = document, w = window;
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
-    const touchDev = !(w.matchMedia && w.matchMedia('(hover: hover)').matches);
-    const H = touchDev ? 84 : 114, W = touchDev ? 56 : 76;
-    if (touchDev) { m.style.width = W + 'px'; m.style.height = H + 'px'; }
+    const touch = !(w.matchMedia && w.matchMedia('(hover: hover)').matches);
+    const H = touch ? 84 : 114, W = touch ? 56 : 76;
+    if (touch) { m.style.width = W + 'px'; m.style.height = H + 'px'; }
+    m.style.transformOrigin = '50% 100%';
     const g3 = self._build3d(m.querySelector('.pet'));
-    const img = { style: {} };
-    const fps = d.querySelectorAll('.fp'); let fpi = 0, fpd = 0, fpSide = 1, lx = 0, ly = 0;
-    const touch = touchDev; let scrollDir = -1;
-    let lastScroll = w.scrollY, scrollV = 0, roamX = 0;
-    let x = 0, y = 0, px = -1, py = -1, on = false, raf = 0, dir = 1, f = 0, cur = null, hop = 0, patrol = 1;
-    const lines = () => {
+    const fps = d.querySelectorAll('.fp'); let fpi = 0, fpd = 0, fpSide = 1, lx = 0;
+    let scrollDir = -1, lastScroll = w.scrollY, scrollV = 0;
+    let x = 0, y = 0, px = -1, py = -1, on = false, raf = 0, dir = 1, f = 0;
+    let fl = null, cand = null, candN = 0, J = null, intro = null, vx = 0;
+    const ground = () => ({ el: null, edge: 'g' });
+    const geo = (o) => {
+      const vw = w.innerWidth, vh = w.innerHeight;
+      if (!o.el) { o.y = touch ? vh - 8 : vh - 2; o.x1 = 0; o.x2 = vw; return o; }
+      const r = o.el.getBoundingClientRect();
+      o.y = o.edge === 't' ? r.top : r.bottom; o.x1 = r.left; o.x2 = r.right;
+      if (o.el.classList.contains('acc') || o.el.classList.contains('list')) { const s = (o.el.closest('section') || o.el).getBoundingClientRect(); o.x1 = Math.min(o.x1, s.left + 24); o.x2 = Math.max(o.x2, s.right - 24); }
+      return o;
+    };
+    const ok = (o) => { const vh = w.innerHeight; return !o.el || (o.y > 70 && o.y < vh - 2 && o.x2 - o.x1 > 50 && o.el.isConnected); };
+    const floors = (onlyLines) => {
       const out = [];
-      d.querySelectorAll('.acc').forEach((el) => { const r = el.getBoundingClientRect(); out.push({ el: el, top: true, y: r.top, x1: r.left, x2: r.right }); });
-      d.querySelectorAll('.list').forEach((el) => { const r = el.getBoundingClientRect(); out.push({ el: el, top: false, y: r.bottom, x1: r.left, x2: r.right }); });
-      return out;
+      const add = (sel, edge) => d.querySelectorAll(sel).forEach((el) => out.push(geo({ el: el, edge: edge })));
+      add('.acc', 't'); add('.list', 'b');
+      if (!onlyLines) { add('.hl,.card,.badge', 't'); add('.art', 'b'); }
+      return out.filter(ok);
     };
-    const lineY = (l) => { const r = l.el.getBoundingClientRect(); const s = (l.el.closest('section') || l.el).getBoundingClientRect(); l.y = l.top ? r.top : r.bottom; l.x1 = Math.min(r.left, s.left + 24); l.x2 = Math.max(r.right, s.right - 24); return l; };
+    const same = (a, b) => a && b && a.el === b.el && a.edge === b.edge;
+    const pick = (xr, yr, onlyLines) => {
+      let best = null;
+      floors(onlyLines).forEach((o) => { if (xr < o.x1 - 8 || xr > o.x2 + 8 || o.y < yr - 6) return; if (!best || o.y < best.y) best = o; });
+      return best || geo(ground());
+    };
+    const nearLine = (yr) => { let best = null, bd = 1e9; floors(true).forEach((o) => { const dd = Math.abs(o.y - yr); if (dd < bd) { bd = dd; best = o; } }); return best; };
+    const leap = (to) => { const t = geo(to); const up = Math.max(0, y - t.y); J = { x0: x, y0: y, t: 0, T: Math.min(Math.max(16 + Math.hypot(t.y - y, 0) * 0.05, 18), 40), h: t.y > y ? 16 : 26 + up * 0.35 }; fl = to; };
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
     const start = () => {
-      const p = d.querySelector('.portrait'); const r = p ? p.getBoundingClientRect() : { left: w.innerWidth / 2, top: 0, width: 0, height: 0 };
-      x = r.left + r.width / 2; y = r.top + r.height * 0.6; on = true;
-      m.classList.add('on', 'jump'); setTimeout(() => m.classList.remove('jump'), 800);
+      if (on) return; on = true;
+      const p = d.querySelector('.portrait'); const vw = w.innerWidth, vh = w.innerHeight;
+      const r = p ? p.getBoundingClientRect() : { left: vw / 2, top: vh / 2, width: 0, height: 0, bottom: vh / 2 };
+      const vis = r.bottom > 80 && r.top < vh - 40;
+      x = vis ? r.left + r.width / 2 : vw / 2; y = vis ? Math.min(r.top + r.height * 0.88, vh - 4) : vh * 0.6;
+      const s0 = vis ? Math.min(Math.max(r.height * 0.7 / H, 1.4), 3.6) : 1.6;
+      const to = touch ? ground() : pick(x + (vis ? -80 : 0), y + 4, false);
+      intro = { s0: s0, t: 0 };
+      leap(to); J.T = 52; J.h = 150 + (s0 - 1) * 30; J.x1 = touch ? null : x - Math.min(160, vw * 0.15);
+      if (p) p.classList.add('pop');
+      m.classList.add('on');
     };
-    const mm = (e) => { px = e.clientX; py = e.clientY; if (!on) start(); };
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (!t) return; if (!on) { start(); return; }
+    // appear only after the portrait (with mountains) has fully loaded and revealed
+    (() => {
+      const p = d.querySelector('.portrait'); const t0 = (w.performance && performance.now()) || 0;
+      const go = () => { let an = null; try { an = p && p.getAnimations ? p.getAnimations().find((a) => a.animationName === 'reveal') : null; } catch (e) {}
+        if (an && an.finished) an.finished.then(() => setTimeout(start, 200), () => setTimeout(start, 200)); else setTimeout(start, Math.max(250, 3700 - (((w.performance && performance.now()) || 0) - t0))); };
+      if (!p || (p.complete && p.naturalWidth)) go(); else { p.addEventListener('load', go, { once: true }); p.addEventListener('error', go, { once: true }); }
+      setTimeout(start, 12000);
+    })();
+    const mm = (e) => { px = e.clientX; py = e.clientY; };
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (!t || !on || J) return;
       const r = m.getBoundingClientRect(); if (t.clientX > r.left - 10 && t.clientX < r.right + 10 && t.clientY > r.top - 10 && t.clientY < r.bottom + 10) { m.classList.add('jump'); setTimeout(() => m.classList.remove('jump'), 800); } };
-    const sc = () => { if (!on && (touch || w.scrollY > 200)) start(); };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
-    w.addEventListener('scroll', sc, { passive: true });
-    const exp = d.getElementById('exp');
     const reading = () => {
       if (px >= 0 && py >= 0) { let hit = false; d.querySelectorAll('.list').forEach((el) => { const r = el.getBoundingClientRect(); if (px >= r.left - 10 && px <= r.right + 10 && py >= r.top - 10 && py <= r.bottom + 10) hit = true; }); if (hit) return true; }
       let open = false; d.querySelectorAll('.acc.open').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < w.innerHeight * 0.7 && r.bottom > w.innerHeight * 0.2) open = true; });
@@ -299,43 +331,60 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       const vw = w.innerWidth, vh = w.innerHeight;
       f++;
       const rd = reading();
-      let tx, ty, air = false;
-      if (rd) {
-        const ref = py >= 0 ? py : vh * 0.5;
-        if (f % 8 === 0 || !cur) {
-          let best = null, bd = 1e9;
-          lines().forEach((l) => { if (l.y < 70 || l.y > vh - 10) return; const dd = Math.abs(l.y - ref - 10); if (dd < bd) { bd = dd; best = l; } });
-          if (best) cur = best;
-        }
-        if (cur) { lineY(cur); tx = Math.min(Math.max(px >= 0 ? px : x, cur.x1 + 16), cur.x2 - 16); ty = cur.y; }
-      } else { cur = null; }
       const sy = w.scrollY; if (sy !== lastScroll) scrollDir = sy > lastScroll ? -1 : 1; scrollV = scrollV * 0.85 + Math.abs(sy - lastScroll) * 0.15; lastScroll = sy;
-      if (ty === undefined) {
-        if (touch) {
-          tx = vw - W / 2 - 6; ty = vh - 8;
-        } else { tx = (px >= 0 ? px : x) + 34; ty = (py >= 0 ? py : y) + 104; }
+      // where he wants to be: always standing on some surface
+      let want = null, tx;
+      if (touch) {
+        if (rd) { want = nearLine(vh * 0.5); }
+        tx = vw - W / 2 - 6;
+      } else {
+        tx = px >= 0 ? px + 30 : x;
+        if (f % 8 === 0 && !J && px >= 0) want = pick(px + 30, py + 18, rd);
       }
-      tx = Math.min(Math.max(tx, 24), vw - 24); ty = Math.min(Math.max(ty, 70), vh - 2);
-      const dx = tx - x, dy = ty - y;
-      x += dx * 0.07; y += dy * (rd ? 0.18 : 0.07);
-      air = rd && Math.abs(dy) > 4;
-      if (Math.abs(dx) > 1.5) dir = dx > 0 ? 1 : -1; else if (touch && !rd && scrollV > 2) dir = scrollDir;
-      if (!g3) img.style.transform = 'scaleX(' + dir + ')';
-      const lift = air ? Math.min(Math.abs(dy), 40) * 0.6 : 0;
-      m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H - lift) + 'px)';
-      const moving = Math.abs(dx) + Math.abs(dy) > 2.2 || (touch && scrollV > 2);
-      if (moving && !air && !touch) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
-      lx = x; ly = y;
+      if (!J) {
+        if (fl) geo(fl);
+        if (!fl || !ok(fl)) { leap(touch ? (rd && want ? want : ground()) : pick(x, Math.max(y - 40, 70), rd)); cand = null; }
+        else if (touch) { const tgt = rd && want ? want : ground(); if (!same(tgt, fl)) leap(tgt); }
+        else if (want) {
+          if (same(want, fl)) { cand = null; candN = 0; }
+          else if (same(want, cand)) { if (++candN >= 2) { leap(want); cand = null; candN = 0; } }
+          else { cand = want; candN = 1; }
+        }
+      }
+      let air = false, moving = false, scale = 1;
+      if (J) {
+        geo(fl);
+        J.t += 1 / J.T; const t = Math.min(J.t, 1);
+        const x1 = Math.min(Math.max(J.x1 != null ? J.x1 : tx, fl.x1 + 16, 24), Math.min(fl.x2 - 16, vw - 24));
+        x = J.x0 + (x1 - J.x0) * (intro ? ease(t) : t);
+        y = J.y0 + (fl.y - J.y0) * t - J.h * 4 * t * (1 - t);
+        if (intro) scale = intro.s0 + (1 - intro.s0) * ease(t);
+        dir = x1 >= J.x0 ? 1 : -1; air = t < 0.92;
+        if (J.t >= 1) { J = null; vx = 0; if (intro) { intro = null; const p = d.querySelector('.portrait'); if (p) p.classList.remove('pop'); } m.classList.add('land'); setTimeout(() => m.classList.remove('land'), 260); }
+      } else {
+        geo(fl);
+        const lo = Math.max(fl.x1 + 16, 24), hi = Math.min(fl.x2 - 16, vw - 24);
+        const gx = Math.min(Math.max(tx, lo), hi);
+        const dx = gx - x, maxV = touch ? 4 : 7.5;
+        vx += (Math.max(-maxV, Math.min(maxV, dx * 0.12)) - vx) * 0.25;
+        if (Math.abs(dx) < 0.6) vx = 0;
+        x += vx; y = fl.y;
+        moving = Math.abs(vx) > 0.5 || (touch && scrollV > 2);
+        if (Math.abs(vx) > 0.5) dir = vx > 0 ? 1 : -1; else if (touch && scrollV > 2) dir = scrollDir;
+      }
+      m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H) + 'px)' + (scale !== 1 ? ' scale(' + scale.toFixed(3) + ')' : '');
+      if (moving && !touch && !air) { fpd += Math.abs(x - lx); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
+      lx = x;
       if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
-      m.classList.toggle('smile', rd);
-      if (g3) g3.frame(moving && !air, air, dir, rd, Math.abs(dx) + Math.abs(dy));
+      m.classList.toggle('smile', rd && !J);
+      if (g3) g3.frame(moving && !air, air, dir, rd && !J, Math.abs(vx) * 4);
       if (f % 6 === 0) {
         const mr = m.getBoundingClientRect();
         d.querySelectorAll('.illo').forEach((el) => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', mr.right > r.left - 30 && mr.left < r.right + 30 && mr.bottom > r.top - 30 && mr.top < r.bottom + 30); });
       }
     };
     raf = requestAnimationFrame(loop);
-    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); w.removeEventListener('scroll', sc); };
+    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); };
 })();</script>
 <script>document.querySelectorAll('[data-acc]').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.acc');var o=a.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});});</script>
 </body>
