@@ -45,7 +45,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .growth{transform:scale(1.25);display:flex;flex-direction:column;align-items:center;gap:6px;perspective:420px;width:180px}.arrows{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#E5E5E5;height:44px;align-items:flex-end;margin-bottom:4px}.arrows span{animation:rise 2.4s ease-in-out infinite}.arrows span:nth-child(2){animation-delay:.4s}.arrows span:nth-child(3){animation-delay:.8s}@keyframes rise{0%,100%{transform:translateY(4px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
-.mini{position:fixed;left:0;top:0;width:40px;height:56px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minic{width:100%;height:100%;display:none}.mini.nogl .minic{display:none}.mini:not(.nogl) .minic{display:block}.mini:not(.nogl) .minifb{display:none}.minifb{width:40%;height:100%;margin:0 auto;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.nogl.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.nogl.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
+.mini{position:fixed;left:0;top:0;width:44px;height:64px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minic{width:100%;height:100%;display:none}.mini.nogl .minic{display:none}.mini:not(.nogl) .minic{display:block}.mini:not(.nogl) .minifb{display:none}.minifb{width:40%;height:100%;margin:0 auto;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.nogl.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.nogl.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
 @keyframes run{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}@keyframes breathe{50%{transform:scaleY(.96) translateY(1px)}}@keyframes jump{0%{transform:scale(.3) translateY(0)}45%{transform:scale(1.15) translateY(-60px) rotate(-12deg)}100%{transform:scale(1) translateY(0)}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
 </style>
@@ -65,7 +65,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 <path class="curve" pathLength="1" vector-effect="non-scaling-stroke" style="animation-delay: 3.2s" d="M-40 6000C240 5820 480 6300 700 6080S960 5960 1040 6140"/>
 </svg>
 
-<div class="mini nogl" aria-hidden="true"><div class="minib"><canvas class="minic" width="80" height="112"></canvas><img class="minifb" src="assets/mini.png" alt=""></div></div>
+<div class="mini nogl" aria-hidden="true"><div class="minib"><canvas class="minic" width="88" height="128"></canvas><img class="minifb" src="assets/mini.png" alt=""></div></div>
 <div class="wrap" style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; font-size: 15px">
 <a class="navl" href="#cases" style="padding: 12px 8px">Кейсы</a><a class="navl" href="#awards" style="padding: 12px 8px">Награды</a><a class="navl" href="https://t.me/Deil_lme" style="padding: 12px 8px">Telegram</a><a class="navl" href="https://i-am-novikov-maxim.ru/en/" style="padding: 12px 8px" data-l="LANGSW">English</a>
 </div>
@@ -196,49 +196,65 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 <script>(function(){var self={_build3d:function(canvas){
     const T = window.THREE;
     const r = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(40, 56, false);
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(44, 64, false);
     const sc = new T.Scene();
-    const cam = new T.PerspectiveCamera(30, 40 / 56, 0.1, 100); cam.position.set(0, 2.22, 8.6); cam.lookAt(0, 2.22, 0);
-    sc.add(new T.HemisphereLight(0xffffff, 0x444444, 1.6));
-    const dl = new T.DirectionalLight(0xffffff, 1.8); dl.position.set(3, 6, 8); sc.add(dl);
-    const mat = (c) => new T.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0 });
-    const skin = mat(0xacacac), hoodie = mat(0x3c3c3c), hood2 = mat(0x333333), jeans = mat(0x707070), shoe = mat(0xe8e8e8), sole = mat(0x9a9a9a), hair = mat(0x4a4a4a), cord = mat(0xdddddd);
+    const cam = new T.PerspectiveCamera(30, 44 / 64, 0.1, 100); cam.position.set(0, 3.15, 12.6); cam.lookAt(0, 3.15, 0);
+    sc.add(new T.HemisphereLight(0xffffff, 0x3a3a3a, 1.5));
+    const dl = new T.DirectionalLight(0xffffff, 2.0); dl.position.set(4, 7, 9); sc.add(dl);
+    const rim = new T.DirectionalLight(0xffffff, 0.8); rim.position.set(-5, 3, -6); sc.add(rim);
+    const mat = (c, ro) => new T.MeshStandardMaterial({ color: c, roughness: ro || 0.85, metalness: 0 });
+    const skin = mat(0xacacac, 0.7), hood = mat(0x3a3a3a), hoodD = mat(0x2e2e2e), jeans = mat(0x6e6e6e), jeansD = mat(0x5c5c5c), shoe = mat(0xe6e6e6, 0.6), sole = mat(0x8c8c8c), hair = mat(0x4b4b4b, 0.95), cord = mat(0xd9d9d9), belt = mat(0x262626);
     const tl = new T.TextureLoader();
     const tN = tl.load('assets/face_neutral.png'), tS = tl.load('assets/face_smile.png');
-    const faceM = new T.MeshStandardMaterial({ map: tN, transparent: true, roughness: 0.9, metalness: 0 });
+    const faceM = new T.MeshStandardMaterial({ map: tN, transparent: true, roughness: 0.75, metalness: 0 });
+    const prof = (y) => { const k = (y - 0.08) / 1.0; let rr = 0.8 * Math.sqrt(Math.max(0, 1 - k * k)); if (y < 0) rr *= 1 + 0.22 * y; return Math.max(rr, 0.02); };
+    const pts = (y0, y1, n, add) => { const a = []; for (let q = 0; q <= n; q++) { const y = y0 + (y1 - y0) * q / n; a.push(new T.Vector2(prof(y) + (add || 0), y)); } return a; };
+    const M = (g, m2) => new T.Mesh(g, m2);
     const root = new T.Group(); sc.add(root);
     const body = new T.Group(); root.add(body);
-    const head = new T.Group(); head.position.set(0, 3.05, 0); body.add(head);
-    head.add(new T.Mesh(new T.SphereGeometry(1, 40, 32), skin));
-    const face = new T.Mesh(new T.SphereGeometry(1.012, 40, 32, Math.PI / 2 - 1.0, 2.0, 0.62, 1.75), faceM); head.add(face);
-    const cap = new T.Mesh(new T.SphereGeometry(1.07, 40, 24, 0, Math.PI * 2, 0, 1.05), hair); cap.rotation.x = -0.42; cap.position.set(0, 0.04, -0.06); head.add(cap);
-    const back = new T.Mesh(new T.SphereGeometry(1.05, 32, 24, Math.PI / 2 + 1.25, Math.PI * 2 - 2.5, 0.3, 1.5), hair); head.add(back);
-    [-1, 1].forEach((s) => { const e = new T.Mesh(new T.SphereGeometry(0.17, 16, 12), skin); e.position.set(s * 0.98, -0.05, 0.05); e.scale.set(0.6, 1, 1); head.add(e); });
-    const neck = new T.Mesh(new T.CylinderGeometry(0.28, 0.3, 0.3, 16), skin); neck.position.y = 2.05; body.add(neck);
-    const torso = new T.Mesh(new T.CapsuleGeometry(0.62, 0.55, 8, 20), hoodie); torso.position.y = 1.5; torso.scale.set(1, 1, 0.78); body.add(torso);
-    const hood = new T.Mesh(new T.TorusGeometry(0.5, 0.2, 12, 24, Math.PI * 1.3), hood2); hood.position.set(0, 2.0, -0.22); hood.rotation.set(Math.PI / 2 + 0.25, 0, Math.PI * 0.65 + Math.PI); body.add(hood);
-    const pocket = new T.Mesh(new T.BoxGeometry(0.8, 0.32, 0.08), hood2); pocket.position.set(0, 1.18, 0.5); body.add(pocket);
-    [-0.14, 0.14].forEach((x) => { const c = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 0.5, 6), cord); c.position.set(x, 1.82, 0.52); body.add(c); });
-    const limb = (len, rad, m2) => { const g = new T.Group(); const me = new T.Mesh(new T.CapsuleGeometry(rad, len, 6, 12), m2); me.position.y = -len / 2 - rad * 0.4; g.add(me); return g; };
-    const armL = limb(0.6, 0.19, hoodie), armR = limb(0.6, 0.19, hoodie);
-    armL.position.set(-0.78, 1.92, 0); armR.position.set(0.78, 1.92, 0); armL.rotation.z = -0.18; armR.rotation.z = 0.18;
-    [armL, armR].forEach((a) => { const h = new T.Mesh(new T.SphereGeometry(0.17, 12, 10), skin); h.position.y = -0.98; a.add(h); body.add(a); });
-    const legL = limb(0.55, 0.21, jeans), legR = limb(0.55, 0.21, jeans);
-    legL.position.set(-0.3, 0.98, 0); legR.position.set(0.3, 0.98, 0);
-    [legL, legR].forEach((l) => { const s = new T.Mesh(new T.BoxGeometry(0.36, 0.2, 0.58), shoe); s.position.set(0, -0.86, 0.1); l.add(s); const so = new T.Mesh(new T.BoxGeometry(0.38, 0.06, 0.6), sole); so.position.set(0, -0.97, 0.1); l.add(so); root.add(l); });
-    let ph = 0, yaw = 0, tN0 = 0;
+    const head = new T.Group(); head.position.set(0, 5.05, 0); body.add(head);
+    head.add(M(new T.LatheGeometry(pts(-0.92, 1.07, 40), 40), skin));
+    head.add(M(new T.LatheGeometry(pts(-0.86, 0.56, 30, 0.012), 30, -1.05, 2.1), faceM));
+    const cap = M(new T.LatheGeometry(pts(0.42, 1.08, 16, 0.055), 40), hair); head.add(cap);
+    const back = M(new T.LatheGeometry(pts(-0.45, 0.6, 16, 0.045), 30, Math.PI / 2 + 0.35, Math.PI - 0.7), hair); head.add(back);
+    [[-0.35, 0.62, 0.62, 0.5], [0.0, 0.66, 0.68, 0.1], [0.32, 0.6, 0.62, -0.4], [-0.6, 0.45, 0.45, 0.9], [0.6, 0.45, 0.45, -0.9]].forEach((f) => { const s = M(new T.SphereGeometry(0.2, 12, 10), hair); s.scale.set(1.5, 0.55, 0.8); s.position.set(f[0], f[1], f[2]); s.rotation.z = f[3]; head.add(s); });
+    [-1, 1].forEach((s) => { const e = M(new T.SphereGeometry(0.16, 14, 10), skin); e.position.set(s * 0.8, 0.0, 0.0); e.scale.set(0.5, 1, 0.8); head.add(e); });
+    const neck = M(new T.CylinderGeometry(0.26, 0.3, 0.45, 16), skin); neck.position.y = 4.05; body.add(neck);
+    const torsoP = []; [[0.62, 2.05], [0.7, 2.4], [0.74, 3.0], [0.82, 3.55], [0.7, 3.85], [0.35, 4.0]].forEach((p) => torsoP.push(new T.Vector2(p[0], p[1])));
+    const torso = M(new T.LatheGeometry(torsoP, 32), hood); torso.scale.z = 0.72; body.add(torso);
+    const hem = M(new T.CylinderGeometry(0.64, 0.62, 0.18, 32), hoodD); hem.position.y = 2.12; hem.scale.z = 0.74; body.add(hem);
+    [-1, 1].forEach((s) => { const sh = M(new T.SphereGeometry(0.34, 16, 12), hood); sh.position.set(s * 0.78, 3.55, 0); sh.scale.set(1, 0.9, 0.85); body.add(sh); });
+    const hoodRing = M(new T.TorusGeometry(0.42, 0.16, 12, 28), hoodD); hoodRing.position.set(0, 3.95, -0.12); hoodRing.rotation.x = Math.PI / 2 + 0.3; body.add(hoodRing);
+    const hoodBack = M(new T.SphereGeometry(0.5, 16, 12, 0, Math.PI * 2, 0, 1.4), hoodD); hoodBack.position.set(0, 3.75, -0.45); hoodBack.rotation.x = -0.9; body.add(hoodBack);
+    [-0.13, 0.13].forEach((x) => { const c = M(new T.CylinderGeometry(0.025, 0.025, 0.55, 6), cord); c.position.set(x, 3.6, 0.52); body.add(c); const tip = M(new T.SphereGeometry(0.04, 6, 6), cord); tip.position.set(x, 3.31, 0.53); body.add(tip); });
+    const pocket = M(new T.BoxGeometry(0.85, 0.38, 0.06), hoodD); pocket.position.set(0, 2.55, 0.53); body.add(pocket);
+    const waist = M(new T.CylinderGeometry(0.6, 0.6, 0.14, 28), belt); waist.position.y = 1.98; waist.scale.z = 0.74; body.add(waist);
+    const limb = (len, rad, m2) => { const g = new T.Group(); const me = M(new T.CapsuleGeometry(rad, len, 6, 14), m2); me.position.y = -len / 2 - rad * 0.5; g.add(me); return g; };
+    const armL = limb(1.05, 0.2, hood), armR = limb(1.05, 0.2, hood);
+    armL.position.set(-0.92, 3.6, 0); armR.position.set(0.92, 3.6, 0); armL.rotation.z = -0.12; armR.rotation.z = 0.12;
+    [armL, armR].forEach((a) => { const cf = M(new T.CylinderGeometry(0.17, 0.17, 0.14, 14), hoodD); cf.position.y = -1.3; a.add(cf); const h = M(new T.SphereGeometry(0.15, 12, 10), skin); h.position.y = -1.48; h.scale.set(0.9, 1.15, 0.7); a.add(h); body.add(a); });
+    const legL = limb(1.35, 0.25, jeans), legR = limb(1.35, 0.25, jeans);
+    legL.position.set(-0.3, 1.98, 0); legR.position.set(0.3, 1.98, 0);
+    [legL, legR].forEach((l) => {
+      const cf = M(new T.CylinderGeometry(0.26, 0.27, 0.12, 14), jeansD); cf.position.y = -1.6; l.add(cf);
+      const s = M(new T.CapsuleGeometry(0.17, 0.42, 6, 12), shoe); s.rotation.x = Math.PI / 2; s.scale.set(1.25, 1, 0.85); s.position.set(0, -1.78, 0.14); l.add(s);
+      const so = M(new T.BoxGeometry(0.42, 0.07, 0.86), sole); so.position.set(0, -1.93, 0.14); l.add(so);
+      const lc = M(new T.BoxGeometry(0.2, 0.03, 0.22), cord); lc.position.set(0, -1.62, 0.3); l.add(lc);
+      root.add(l);
+    });
+    let ph = 0, yaw = 0, tt = 0;
     const frame = (moving, air, dir, smile, spd) => {
-      faceM.map = smile ? tS : tN; faceM.needsUpdate = true;
-      const ty = moving ? dir * 0.75 : 0; yaw += (ty - yaw) * 0.12; root.rotation.y = yaw;
-      tN0 += 0.05;
-      if (air) { legL.rotation.x = -0.7; legR.rotation.x = 0.35; armL.rotation.x = -1.2; armR.rotation.x = -1.0; body.position.y = 0; }
+      const want = smile ? tS : tN; if (faceM.map !== want) { faceM.map = want; faceM.needsUpdate = true; }
+      const ty = moving ? dir * 0.7 : 0; yaw += (ty - yaw) * 0.12; root.rotation.y = yaw;
+      tt += 0.05;
+      if (air) { legL.rotation.x = -0.8; legR.rotation.x = 0.4; armL.rotation.x = -1.4; armR.rotation.x = -1.1; body.position.y = 0; }
       else if (moving) {
-        ph += 0.16 + Math.min(spd, 40) * 0.006; const s = Math.sin(ph);
-        legL.rotation.x = s * 0.75; legR.rotation.x = -s * 0.75; armL.rotation.x = -s * 0.8; armR.rotation.x = s * 0.8;
-        body.position.y = Math.abs(Math.cos(ph)) * 0.12; head.rotation.z = Math.sin(ph) * 0.05;
+        ph += 0.17 + Math.min(spd, 40) * 0.006; const s = Math.sin(ph);
+        legL.rotation.x = s * 0.7; legR.rotation.x = -s * 0.7; armL.rotation.x = -s * 0.75; armR.rotation.x = s * 0.75;
+        body.position.y = Math.abs(Math.cos(ph)) * 0.14; body.rotation.x = 0.06; head.rotation.z = Math.sin(ph) * 0.04;
       } else {
-        legL.rotation.x *= 0.8; legR.rotation.x *= 0.8; armL.rotation.x *= 0.8; armR.rotation.x *= 0.8;
-        body.position.y = Math.sin(tN0) * 0.03; head.rotation.z = Math.sin(tN0 * 0.6) * 0.04;
+        legL.rotation.x *= 0.8; legR.rotation.x *= 0.8; armL.rotation.x *= 0.8; armR.rotation.x *= 0.8; body.rotation.x *= 0.8;
+        body.position.y = Math.sin(tt) * 0.03; head.rotation.z = Math.sin(tt * 0.6) * 0.04;
       }
       r.render(sc, cam);
     };
@@ -248,7 +264,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
     const img = m.querySelector('.minifb');
-    const H = 56, W = 40;
+    const H = 64, W = 44;
     let g3 = null;
     try { if (w.THREE) g3 = self._build3d(m.querySelector('.minic')); } catch (err) { g3 = null; }
     if (g3) m.classList.remove('nogl');
@@ -266,46 +282,49 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       m.classList.add('on', 'jump'); setTimeout(() => m.classList.remove('jump'), 800);
     };
     const mm = (e) => { px = e.clientX; py = e.clientY; if (!on) start(); };
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY; if (!on) start(); } };
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY - 60; if (!on) start(); } };
     const sc = () => { if (!on && w.scrollY > 200) start(); };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
     w.addEventListener('scroll', sc, { passive: true });
     const exp = d.getElementById('exp');
+    const reading = () => {
+      if (px >= 0 && py >= 0) { let hit = false; d.querySelectorAll('.list').forEach((el) => { const r = el.getBoundingClientRect(); if (px >= r.left - 10 && px <= r.right + 10 && py >= r.top - 10 && py <= r.bottom + 10) hit = true; }); if (hit) return true; }
+      let open = false; d.querySelectorAll('.acc.open').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < w.innerHeight * 0.7 && r.bottom > w.innerHeight * 0.2) open = true; });
+      return open;
+    };
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (!on) return;
-      const vh = w.innerHeight;
-      const ref = py >= 0 ? py : vh * 0.6;
-      if (++f % 10 === 0 || !cur) {
-        let best = null, bd = 1e9;
-        lines().forEach((l) => { if (l.y < 70 || l.y > vh - 10) return; const dd = Math.abs(l.y - ref - 10); if (dd < bd) { bd = dd; best = l; } });
-        if (best && (!cur || best.el !== cur.el || best.top !== cur.top)) { cur = best; hop = 1; }
-        if (!best && cur) { lineY(cur); if (cur.y < 0 || cur.y > vh) cur = null; }
-      }
-      if (!cur) { m.classList.remove('on'); return; }
-      m.classList.add('on');
-      lineY(cur);
-      let tx;
-      if (px >= 0 && py >= 0 && Math.abs(py - cur.y) < 220) tx = px;
-      else { tx = x + patrol * 1.2; if (tx > cur.x2 - 40) patrol = -1; if (tx < cur.x1 + 40) patrol = 1; }
-      tx = Math.min(Math.max(tx, cur.x1 + 16), cur.x2 - 16);
-      const dx = tx - x; x += dx * 0.06;
-      const dy = cur.y - y; y += dy * 0.18;
-      const air = Math.abs(dy) > 3;
+      const vw = w.innerWidth, vh = w.innerHeight;
+      f++;
+      const rd = reading();
+      let tx, ty, air = false;
+      if (rd) {
+        const ref = py >= 0 ? py : vh * 0.5;
+        if (f % 8 === 0 || !cur) {
+          let best = null, bd = 1e9;
+          lines().forEach((l) => { if (l.y < 70 || l.y > vh - 10) return; const dd = Math.abs(l.y - ref - 10); if (dd < bd) { bd = dd; best = l; } });
+          if (best) cur = best;
+        }
+        if (cur) { lineY(cur); tx = Math.min(Math.max(px >= 0 ? px : x, cur.x1 + 16), cur.x2 - 16); ty = cur.y; }
+      } else { cur = null; }
+      if (ty === undefined) { tx = (px >= 0 ? px : x) + 22; ty = (py >= 0 ? py : y) + 60; }
+      tx = Math.min(Math.max(tx, 24), vw - 24); ty = Math.min(Math.max(ty, 70), vh - 2);
+      const dx = tx - x, dy = ty - y;
+      x += dx * 0.07; y += dy * (rd ? 0.18 : 0.07);
+      air = rd && Math.abs(dy) > 4;
       if (Math.abs(dx) > 1.5) dir = dx > 0 ? 1 : -1;
       if (!g3) img.style.transform = 'scaleX(' + dir + ')';
       const lift = air ? Math.min(Math.abs(dy), 40) * 0.6 : 0;
       m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H - lift) + 'px)';
-      const moving = Math.abs(dx) > 1.5;
+      const moving = Math.abs(dx) + Math.abs(dy) > 2.2;
       if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
-      let smile = false;
-      if (exp) { const r = exp.getBoundingClientRect(); smile = r.top < vh * 0.6 && r.bottom > vh * 0.3; }
-      m.classList.toggle('smile', smile);
-      if (g3) g3.frame(moving, air, dir, smile, Math.abs(dx));
+      m.classList.toggle('smile', rd);
+      if (g3) g3.frame(moving && !air, air, dir, rd, Math.abs(dx) + Math.abs(dy));
       if (f % 6 === 0) {
         const mr = m.getBoundingClientRect();
-        d.querySelectorAll('.illo').forEach((el) => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', mr.right > r.left - 40 && mr.left < r.right + 40 && mr.bottom > r.top - 40 && mr.top < r.bottom + 40); });
+        d.querySelectorAll('.illo').forEach((el) => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', mr.right > r.left - 30 && mr.left < r.right + 30 && mr.bottom > r.top - 30 && mr.top < r.bottom + 30); });
       }
     };
     raf = requestAnimationFrame(loop);
