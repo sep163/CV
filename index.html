@@ -442,10 +442,16 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       setTimeout(start, 12000);
     })();
     const mm = (e) => { px = e.clientX; py = e.clientY; };
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (!t || !on || J) return;
-      const r = m.getBoundingClientRect(); if (t.clientX > r.left - 10 && t.clientX < r.right + 10 && t.clientY > r.top - 10 && t.clientY < r.bottom + 10) { m.classList.add('jump'); setTimeout(() => m.classList.remove('jump'), 800); } };
+    let touched = false;
+    // touch: he runs to wherever the finger is, and follows it while it moves
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (!t || !on) return;
+      const r = m.getBoundingClientRect();
+      if (t.clientX > r.left - 10 && t.clientX < r.right + 10 && t.clientY > r.top - 10 && t.clientY < r.bottom + 10) { m.classList.add('jump'); setTimeout(() => m.classList.remove('jump'), 800); return; }
+      px = t.clientX; py = t.clientY; touched = true; };
+    const tmv = (e) => { const t = e.touches && e.touches[0]; if (!t || !on) return; px = t.clientX; py = t.clientY; touched = true; };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
+    w.addEventListener('touchmove', tmv, { passive: true });
     const reading = () => {
       if (px >= 0 && py >= 0) { let hit = false; d.querySelectorAll('.list').forEach((el) => { const r = el.getBoundingClientRect(); if (px >= r.left - 10 && px <= r.right + 10 && py >= r.top - 10 && py <= r.bottom + 10) hit = true; }); if (hit) return true; }
       let open = false; d.querySelectorAll('.acc.open').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < w.innerHeight * 0.7 && r.bottom > w.innerHeight * 0.2) open = true; });
@@ -461,7 +467,9 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       // desktop: runs freely over the page after the cursor; hops onto a line only while reading
       // touch: rests in the corner, hops onto an open case line
       let want = null, tx, ty = null;
-      if (touch) {
+      if (touch && touched) {
+        tx = px; ty = py + 14;
+      } else if (touch) {
         if (rd) { want = nearLine(vh * 0.5); }
         tx = vw - W / 2 - 6;
       } else {
@@ -469,7 +477,8 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
         if (rd && f % 8 === 0 && !J && px >= 0) want = pick(px + 30, py + 18, true);
       }
       if (!J) {
-        if (touch) {
+        if (touch && touched) { fl = null; }
+        else if (touch) {
           if (fl) geo(fl);
           const tgt = rd && want ? want : ground();
           if (!fl || !ok(fl) || !same(tgt, fl)) leap(tgt);
@@ -506,7 +515,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       } else {
         // free run in any direction: capped speed, accelerates and brakes, never glides
         const gx = Math.min(Math.max(tx, 24), vw - 24), gy = Math.min(Math.max(ty, H + 50), vh - 4);
-        const dx = gx - x, dy = gy - y, dist = Math.hypot(dx, dy), maxV = 7.5;
+        const dx = gx - x, dy = gy - y, dist = Math.hypot(dx, dy), maxV = touch ? 6.5 : 7.5;
         const want = dist < 5 ? 0 : Math.min(maxV, dist * 0.11);
         const ux = dist ? dx / dist : 0, uy = dist ? dy / dist : 0;
         vx += (ux * want - vx) * 0.2; vy += (uy * want - vy) * 0.2;
@@ -516,11 +525,11 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
         if (Math.abs(vx) > 0.35) dir = vx > 0 ? 1 : -1;
       }
       m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H) + 'px)' + (scale !== 1 ? ' scale(' + scale.toFixed(3) + ')' : '');
-      if (moving && !touch && !air) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
+      if (moving && !air) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
       lx = x; ly = y;
       if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
       m.classList.toggle('smile', rd && !J);
-      m.classList.toggle('rest', touch && !J && !!fl && !fl.el && !moving);
+      m.classList.toggle('rest', touch && !touched && !J && !!fl && !fl.el && !moving);
       if (g3) g3.frame(moving && !air, air, dir, rd && !J, spd * 4, J ? dir * 5 : vx, J || fl ? 0 : vy, px >= 0 ? (px - x) / 8 : 0);
       if (f % 6 === 0) {
         const mr = m.getBoundingClientRect();
@@ -528,7 +537,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       }
     };
     raf = requestAnimationFrame(loop);
-    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); };
+    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); w.removeEventListener('touchmove', tmv); };
 })();</script>
 <script>document.querySelectorAll('[data-acc]').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.acc');var o=a.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});});</script>
 </body>
