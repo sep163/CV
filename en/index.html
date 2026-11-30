@@ -44,7 +44,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .growth{transform:scale(1.25);display:flex;flex-direction:column;align-items:center;gap:6px;perspective:420px;width:180px}.arrows{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#E5E5E5;height:44px;align-items:flex-end;margin-bottom:4px}.arrows span{animation:rise 2.4s ease-in-out infinite}.arrows span:nth-child(2){animation-delay:.4s}.arrows span:nth-child(3){animation-delay:.8s}@keyframes rise{0%,100%{transform:translateY(4px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
-.mini{position:fixed;left:0;top:0;width:60px;height:129px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minib img{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
+.mini{position:fixed;left:0;top:0;width:24px;height:52px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minib img{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
 @keyframes run{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}@keyframes breathe{50%{transform:scaleY(.96) translateY(1px)}}@keyframes jump{0%{transform:scale(.3) translateY(0)}45%{transform:scale(1.15) translateY(-60px) rotate(-12deg)}100%{transform:scale(1) translateY(0)}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
 </style>
@@ -197,37 +197,62 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
     const img = m.querySelector('img');
-    let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0, dir = 1, f = 0;
-    const start = (px, py) => {
-      const p = d.querySelector('.portrait'); const r = p ? p.getBoundingClientRect() : { left: px, top: py, width: 0, height: 0 };
-      x = r.left + r.width / 2; y = r.top + r.height * 0.55; tx = px; ty = py; on = true;
+    const H = 52, W = 24;
+    let x = 0, y = 0, px = -1, py = -1, on = false, raf = 0, dir = 1, f = 0, cur = null, hop = 0, patrol = 1;
+    const lines = () => {
+      const out = [];
+      d.querySelectorAll('.acc').forEach((el) => { const r = el.getBoundingClientRect(); out.push({ el: el, top: true, y: r.top, x1: r.left, x2: r.right }); });
+      d.querySelectorAll('.list').forEach((el) => { const r = el.getBoundingClientRect(); out.push({ el: el, top: false, y: r.bottom, x1: r.left, x2: r.right }); });
+      return out;
+    };
+    const lineY = (l) => { const r = l.el.getBoundingClientRect(); const s = (l.el.closest('section') || l.el).getBoundingClientRect(); l.y = l.top ? r.top : r.bottom; l.x1 = Math.min(r.left, s.left + 24); l.x2 = Math.max(r.right, s.right - 24); return l; };
+    const start = () => {
+      const p = d.querySelector('.portrait'); const r = p ? p.getBoundingClientRect() : { left: w.innerWidth / 2, top: 0, width: 0, height: 0 };
+      x = r.left + r.width / 2; y = r.top + r.height * 0.6; on = true;
       m.classList.add('on', 'jump'); setTimeout(() => m.classList.remove('jump'), 800);
     };
-    const target = (px, py) => { if (!on) start(px, py); tx = px + 26; ty = py + 70; };
-    const mm = (e) => target(e.clientX, e.clientY);
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) target(t.clientX, t.clientY - 40); };
+    const mm = (e) => { px = e.clientX; py = e.clientY; if (!on) start(); };
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY; if (!on) start(); } };
+    const sc = () => { if (!on && w.scrollY > 200) start(); };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
-    w.addEventListener('touchmove', tm, { passive: true });
-    const ills = () => d.querySelectorAll('.illo:not(.lit)');
+    w.addEventListener('scroll', sc, { passive: true });
+    const exp = d.getElementById('exp');
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (!on) return;
-      const vw = w.innerWidth, vh = w.innerHeight;
-      tx = Math.min(Math.max(tx, 30), vw - 30); ty = Math.min(Math.max(ty, 130), vh - 4);
-      const dx = tx - x, dy = ty - y; x += dx * 0.07; y += dy * 0.07;
-      const sp = Math.abs(dx) + Math.abs(dy);
-      if (Math.abs(dx) > 2) dir = dx > 0 ? 1 : -1;
+      const vh = w.innerHeight;
+      const ref = py >= 0 ? py : vh * 0.6;
+      if (++f % 10 === 0 || !cur) {
+        let best = null, bd = 1e9;
+        lines().forEach((l) => { if (l.y < 70 || l.y > vh - 10) return; const dd = Math.abs(l.y - ref - 10); if (dd < bd) { bd = dd; best = l; } });
+        if (best && (!cur || best.el !== cur.el || best.top !== cur.top)) { cur = best; hop = 1; }
+        if (!best && cur) { lineY(cur); if (cur.y < 0 || cur.y > vh) cur = null; }
+      }
+      if (!cur) { m.classList.remove('on'); return; }
+      m.classList.add('on');
+      lineY(cur);
+      let tx;
+      if (px >= 0 && py >= 0 && Math.abs(py - cur.y) < 220) tx = px;
+      else { tx = x + patrol * 1.2; if (tx > cur.x2 - 40) patrol = -1; if (tx < cur.x1 + 40) patrol = 1; }
+      tx = Math.min(Math.max(tx, cur.x1 + 16), cur.x2 - 16);
+      const dx = tx - x; x += dx * 0.06;
+      const dy = cur.y - y; y += dy * 0.18;
+      const air = Math.abs(dy) > 3;
+      if (Math.abs(dx) > 1.5) dir = dx > 0 ? 1 : -1;
       img.style.transform = 'scaleX(' + dir + ')';
-      m.style.transform = 'translate(' + (x - 30) + 'px,' + (y - 129) + 'px)';
-      if (!m.classList.contains('jump')) { m.classList.toggle('run', sp > 6); m.classList.toggle('idle', sp <= 6); }
-      if (++f % 6 === 0) {
+      const lift = air ? Math.min(Math.abs(dy), 40) * 0.6 : 0;
+      m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H - lift) + 'px)';
+      const moving = Math.abs(dx) > 1.5;
+      if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
+      if (exp) { const r = exp.getBoundingClientRect(); m.classList.toggle('smile', r.top < vh * 0.6 && r.bottom > vh * 0.3 || !!d.querySelector('#exp .acc.open[data-u]')); }
+      if (f % 6 === 0) {
         const mr = m.getBoundingClientRect();
-        ills().forEach((el) => { const r = el.getBoundingClientRect(); if (mr.right > r.left && mr.left < r.right && mr.bottom > r.top && mr.top < r.bottom) el.classList.add('lit'); });
+        d.querySelectorAll('.illo').forEach((el) => { const r = el.getBoundingClientRect(); el.classList.toggle('lit', mr.right > r.left - 40 && mr.left < r.right + 40 && mr.bottom > r.top - 40 && mr.top < r.bottom + 40); });
       }
     };
     raf = requestAnimationFrame(loop);
-    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); w.removeEventListener('touchmove', tm); };
+    var _off = () => { cancelAnimationFrame(raf); w.removeEventListener('mousemove', mm); w.removeEventListener('touchstart', tm); w.removeEventListener('scroll', sc); };
 })();</script>
 <script>document.querySelectorAll('[data-acc]').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.acc');var o=a.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});});</script>
 </body>
