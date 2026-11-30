@@ -9,7 +9,6 @@
 <meta property="og:description" content="Maxim Novikov: growth analyst, AI automation, fintech and consulting. Cases, experience and awards.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#171717">
-<script src="../assets/three.min.js"></script>
 <link rel="alternate" hreflang="ru" href="https://i-am-novikov-maxim.ru/">
 <link rel="alternate" hreflang="en" href="https://i-am-novikov-maxim.ru/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,8 +44,9 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .growth{transform:scale(1.25);display:flex;flex-direction:column;align-items:center;gap:6px;perspective:420px;width:180px}.arrows{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#E5E5E5;height:44px;align-items:flex-end;margin-bottom:4px}.arrows span{animation:rise 2.4s ease-in-out infinite}.arrows span:nth-child(2){animation-delay:.4s}.arrows span:nth-child(3){animation-delay:.8s}@keyframes rise{0%,100%{transform:translateY(4px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
-.mini{position:fixed;left:0;top:0;width:70px;height:102px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minic{width:100%;height:100%;display:none}.mini.nogl .minic{display:none}.mini:not(.nogl) .minic{display:block}.mini:not(.nogl) .minifb{display:none}.minifb{width:40%;height:100%;margin:0 auto;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.nogl.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.nogl.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
-@keyframes run{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}@keyframes breathe{50%{transform:scaleY(.96) translateY(1px)}}@keyframes jump{0%{transform:scale(.3) translateY(0)}45%{transform:scale(1.15) translateY(-60px) rotate(-12deg)}100%{transform:scale(1) translateY(0)}}
+.mini{position:fixed;left:0;top:0;width:76px;height:114px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.pet{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.mini.jump .pet{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}@keyframes jump{0%{transform:scale(.3)}45%{transform:scale(1.12) translateY(-40px)}100%{transform:scale(1)}}
+.fp{position:fixed;left:0;top:0;width:6px;height:3px;border-radius:50%;background:#bdbdbd;opacity:0;pointer-events:none;z-index:59}.fp.go{animation:fpf 2.6s ease-out forwards}@keyframes fpf{0%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
 </style>
 <style>.accp{grid-template-rows:0fr}.acc.open .accp{grid-template-rows:1fr}.acc.open .plus{transform:rotate(45deg)}html{scroll-behavior:smooth}</style>
@@ -65,7 +65,45 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 <path class="curve" pathLength="1" vector-effect="non-scaling-stroke" style="animation-delay: 3.2s" d="M-40 6000C240 5820 480 6300 700 6080S960 5960 1040 6140"/>
 </svg>
 
-<div class="mini nogl" aria-hidden="true"><div class="minib"><canvas class="minic" width="140" height="204"></canvas><img class="minifb" src="../assets/mini.png" alt=""></div></div>
+<div class="fps" aria-hidden="true"><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span><span class="fp"></span></div>
+<div class="mini" aria-hidden="true"><svg class="pet" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" stroke="#141414" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="pSkin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2e2e2"/><stop offset=".7" stop-color="#bdbdbd"/><stop offset="1" stop-color="#9c9c9c"/></radialGradient>
+<linearGradient id="pHood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".55" stop-color="#3e3e3e"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient>
+<linearGradient id="pHoodD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#262626"/></linearGradient>
+<linearGradient id="pJeans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#6c6c6c"/></linearGradient>
+<linearGradient id="pHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#363636"/></linearGradient>
+<linearGradient id="pShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+</defs>
+<ellipse class="pshadow" cx="50" cy="147" rx="21" ry="3" fill="#000" fill-opacity=".35" stroke="none"/>
+<g class="pbody">
+<g class="parmB"><path d="M33 77 Q27 89 27 101 L35 101 Q36 90 40 79 Z" fill="url(#pHoodD)"/><path d="M26.5 100 h9 v4.5 h-9 Z" fill="#2a2a2a"/><circle cx="31" cy="108" r="4.6" fill="url(#pSkin)"/></g>
+<g class="plegB"><path d="M40 106 L39 135 L49 135 L50 106 Z" fill="url(#pJeans)"/><path d="M38.5 133 h11 v3.5 h-11 Z" fill="#5e5e5e"/><path d="M37 137 Q35 146 41 146 L52 146 Q55 141 49 137 Z" fill="url(#pShoe)"/><path d="M36.5 143.5 L53 143.5" stroke-width="1.4"/></g>
+<path d="M38 71 C40 62 60 62 62 71 C58 76 42 76 38 71 Z" fill="#262626"/>
+<path d="M30 78 C31 71 40 68.5 50 68.5 C60 68.5 69 71 70 78 L72 107 C72 112 66 113 50 113 C34 113 28 112 28 107 Z" fill="url(#pHood)"/>
+<path d="M33 80 Q31.5 93 31.5 106" fill="none" stroke="#7a7a7a" stroke-width="1.6"/>
+<path d="M28.6 106 C34 109 66 109 71.4 106 L72 108.5 C72 112 66 113 50 113 C34 113 28 112 28 108.5 Z" fill="#2c2c2c"/>
+<path d="M37 95 Q50 91 63 95 L65 104 Q50 107 35 104 Z" fill="#333" stroke-width="1.8"/>
+<path d="M46.5 73 L45.5 86 M54 73 L55 86" stroke="#e8e8e8" stroke-width="1.5"/><circle cx="45.4" cy="87.5" r="1.4" fill="#e8e8e8" stroke-width="1"/><circle cx="55.1" cy="87.5" r="1.4" fill="#e8e8e8" stroke-width="1"/>
+<g class="plegF"><path d="M50 106 L51 135 L61 135 L61 106 Z" fill="url(#pJeans)"/><path d="M50.5 133 h11 v3.5 h-11 Z" fill="#5e5e5e"/><path d="M50 137 Q48 146 54 146 L66 146 Q69 141 62 137 Z" fill="url(#pShoe)"/><path d="M49.5 143.5 L67 143.5" stroke-width="1.4"/></g>
+<g class="phead">
+<path d="M45.5 63 h9 v8 h-9 Z" fill="#a6a6a6"/>
+<ellipse cx="26.5" cy="45" rx="3.8" ry="5.6" fill="url(#pSkin)"/>
+<ellipse cx="74" cy="45" rx="3.8" ry="5.6" fill="url(#pSkin)"/>
+<path d="M50 15.5 C66 15.5 74 27 74 42 C74 56.5 65.5 66.5 51 67 C37 67 27.5 57.5 27 44 C26.5 29 35 15.5 50 15.5 Z" fill="url(#pSkin)"/>
+<path d="M28 42 C25.5 23 36.5 11 51.5 11 C67.5 11 77.5 22 75 39 C72.5 31 67 27 61.5 27.5 C63 31.5 60.5 33.5 56.5 30.5 C53.5 34.5 47 33.5 46 29.5 C42 33.5 36.5 33 34 30 C31.5 33.5 29.5 37 28 42 Z" fill="url(#pHair)"/>
+<path d="M40 16 Q44 22 43 27 M53 14 Q58 20 57 26 M64 18 Q69 23 69 30" fill="none" stroke="#2a2a2a" stroke-width="1.3"/>
+<ellipse cx="38" cy="53" rx="4" ry="2.4" fill="#cfcfcf" stroke="none" opacity=".7"/><ellipse cx="63" cy="53" rx="4" ry="2.4" fill="#cfcfcf" stroke="none" opacity=".7"/>
+<g class="pbrows"><path d="M37 36.5 Q42 34 46.5 36.2" fill="none" stroke-width="1.9"/><path d="M54.5 36.2 Q59 34 64 36.5" fill="none" stroke-width="1.9"/></g>
+<g class="peyes"><ellipse cx="42" cy="43.5" rx="4.2" ry="5" fill="#fff" stroke-width="1.6"/><ellipse cx="59" cy="43.5" rx="4.2" ry="5" fill="#fff" stroke-width="1.6"/><circle class="ppup" cx="42.8" cy="44.2" r="2.6" fill="#1a1a1a" stroke="none"/><circle class="ppup" cx="59.8" cy="44.2" r="2.6" fill="#1a1a1a" stroke="none"/><circle cx="43.8" cy="43" r=".9" fill="#fff" stroke="none"/><circle cx="60.8" cy="43" r=".9" fill="#fff" stroke="none"/></g>
+<path d="M51 46.5 Q53.5 51 50.5 52.5" fill="none" stroke-width="1.4"/>
+<path class="pmouthN" d="M46 57.5 Q50.5 58.6 55 57.4" fill="none" stroke-width="1.7"/>
+<g class="pmouthS" style="display:none"><path d="M43.5 55.5 Q50.5 64.5 57.5 55.5 Z" fill="#2a2a2a" stroke-width="1.7"/><path d="M45 56.3 Q50.5 59.2 56 56.3 Z" fill="#fff" stroke="none"/></g>
+<path d="M33 24 Q30 32 31 40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+</g>
+<g class="parmF"><path d="M67 77 Q73 89 73 101 L65 101 Q64 90 60 79 Z" fill="url(#pHood)"/><path d="M64.5 100 h9 v4.5 h-9 Z" fill="#2a2a2a"/><circle cx="69" cy="108" r="4.6" fill="url(#pSkin)"/></g>
+</g>
+</svg></div>
 <div class="wrap" style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; font-size: 15px">
 <a class="navl" href="#cases" style="padding: 12px 8px">Cases</a><a class="navl" href="#awards" style="padding: 12px 8px">Awards</a><a class="navl" href="https://t.me/Deil_lme" style="padding: 12px 8px">Telegram</a><a class="navl" href="https://i-am-novikov-maxim.ru/" style="padding: 12px 8px" data-l="LANGSW">Русский</a>
 </div>
@@ -193,81 +231,40 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 </footer>
 
 </div>
-<script>(function(){var self={_build3d:function(canvas){
-    const T = window.THREE;
-    const r = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(70, 102, false);
-    const sc = new T.Scene();
-    const cam = new T.PerspectiveCamera(30, 70 / 102, 0.1, 100); cam.position.set(0, 3.15, 12.6); cam.lookAt(0, 3.15, 0);
-    sc.add(new T.HemisphereLight(0xffffff, 0x3a3a3a, 1.5));
-    const dl = new T.DirectionalLight(0xffffff, 2.0); dl.position.set(4, 7, 9); sc.add(dl);
-    const rim = new T.DirectionalLight(0xffffff, 0.8); rim.position.set(-5, 3, -6); sc.add(rim);
-    const mat = (c, ro) => new T.MeshStandardMaterial({ color: c, roughness: ro || 0.85, metalness: 0 });
-    const skin = mat(0xacacac, 0.7), hood = mat(0x3a3a3a), hoodD = mat(0x2e2e2e), jeans = mat(0x6e6e6e), jeansD = mat(0x5c5c5c), shoe = mat(0xe6e6e6, 0.6), sole = mat(0x8c8c8c), hair = mat(0x4b4b4b, 0.95), cord = mat(0xd9d9d9), belt = mat(0x262626);
-    const tl = new T.TextureLoader();
-    const tN = tl.load('../assets/face_neutral.png'), tS = tl.load('../assets/face_smile.png');
-    const faceM = new T.MeshStandardMaterial({ map: tN, transparent: true, roughness: 0.75, metalness: 0 });
-    const prof = (y) => { const k = (y - 0.08) / 1.0; let rr = 0.8 * Math.sqrt(Math.max(0, 1 - k * k)); if (y < 0) rr *= 1 + 0.22 * y; return Math.max(rr, 0.02); };
-    const pts = (y0, y1, n, add) => { const a = []; for (let q = 0; q <= n; q++) { const y = y0 + (y1 - y0) * q / n; a.push(new T.Vector2(prof(y) + (add || 0), y)); } return a; };
-    const M = (g, m2) => new T.Mesh(g, m2);
-    const root = new T.Group(); sc.add(root);
-    const body = new T.Group(); root.add(body);
-    const head = new T.Group(); head.position.set(0, 5.05, 0); body.add(head);
-    head.add(M(new T.LatheGeometry(pts(-0.92, 1.07, 40), 40), skin));
-    head.add(M(new T.LatheGeometry(pts(-0.86, 0.56, 30, 0.012), 30, -1.05, 2.1), faceM));
-    const cap = M(new T.LatheGeometry(pts(0.42, 1.08, 16, 0.055), 40), hair); head.add(cap);
-    const back = M(new T.LatheGeometry(pts(-0.45, 0.6, 16, 0.045), 30, Math.PI / 2 + 0.35, Math.PI - 0.7), hair); head.add(back);
-    [[-0.35, 0.62, 0.62, 0.5], [0.0, 0.66, 0.68, 0.1], [0.32, 0.6, 0.62, -0.4], [-0.6, 0.45, 0.45, 0.9], [0.6, 0.45, 0.45, -0.9]].forEach((f) => { const s = M(new T.SphereGeometry(0.2, 12, 10), hair); s.scale.set(1.5, 0.55, 0.8); s.position.set(f[0], f[1], f[2]); s.rotation.z = f[3]; head.add(s); });
-    [-1, 1].forEach((s) => { const e = M(new T.SphereGeometry(0.16, 14, 10), skin); e.position.set(s * 0.8, 0.0, 0.0); e.scale.set(0.5, 1, 0.8); head.add(e); });
-    const neck = M(new T.CylinderGeometry(0.26, 0.3, 0.45, 16), skin); neck.position.y = 4.05; body.add(neck);
-    const torsoP = []; [[0.62, 2.05], [0.7, 2.4], [0.74, 3.0], [0.82, 3.55], [0.7, 3.85], [0.35, 4.0]].forEach((p) => torsoP.push(new T.Vector2(p[0], p[1])));
-    const torso = M(new T.LatheGeometry(torsoP, 32), hood); torso.scale.z = 0.72; body.add(torso);
-    const hem = M(new T.CylinderGeometry(0.64, 0.62, 0.18, 32), hoodD); hem.position.y = 2.12; hem.scale.z = 0.74; body.add(hem);
-    [-1, 1].forEach((s) => { const sh = M(new T.SphereGeometry(0.34, 16, 12), hood); sh.position.set(s * 0.78, 3.55, 0); sh.scale.set(1, 0.9, 0.85); body.add(sh); });
-    const hoodRing = M(new T.TorusGeometry(0.42, 0.16, 12, 28), hoodD); hoodRing.position.set(0, 3.95, -0.12); hoodRing.rotation.x = Math.PI / 2 + 0.3; body.add(hoodRing);
-    const hoodBack = M(new T.SphereGeometry(0.5, 16, 12, 0, Math.PI * 2, 0, 1.4), hoodD); hoodBack.position.set(0, 3.75, -0.45); hoodBack.rotation.x = -0.9; body.add(hoodBack);
-    [-0.13, 0.13].forEach((x) => { const c = M(new T.CylinderGeometry(0.025, 0.025, 0.55, 6), cord); c.position.set(x, 3.6, 0.52); body.add(c); const tip = M(new T.SphereGeometry(0.04, 6, 6), cord); tip.position.set(x, 3.31, 0.53); body.add(tip); });
-    const pocket = M(new T.BoxGeometry(0.85, 0.38, 0.06), hoodD); pocket.position.set(0, 2.55, 0.53); body.add(pocket);
-    const waist = M(new T.CylinderGeometry(0.6, 0.6, 0.14, 28), belt); waist.position.y = 1.98; waist.scale.z = 0.74; body.add(waist);
-    const limb = (len, rad, m2) => { const g = new T.Group(); const me = M(new T.CapsuleGeometry(rad, len, 6, 14), m2); me.position.y = -len / 2 - rad * 0.5; g.add(me); return g; };
-    const armL = limb(1.05, 0.2, hood), armR = limb(1.05, 0.2, hood);
-    armL.position.set(-0.92, 3.6, 0); armR.position.set(0.92, 3.6, 0); armL.rotation.z = -0.12; armR.rotation.z = 0.12;
-    [armL, armR].forEach((a) => { const cf = M(new T.CylinderGeometry(0.17, 0.17, 0.14, 14), hoodD); cf.position.y = -1.3; a.add(cf); const h = M(new T.SphereGeometry(0.15, 12, 10), skin); h.position.y = -1.48; h.scale.set(0.9, 1.15, 0.7); a.add(h); body.add(a); });
-    const legL = limb(1.35, 0.25, jeans), legR = limb(1.35, 0.25, jeans);
-    legL.position.set(-0.3, 1.98, 0); legR.position.set(0.3, 1.98, 0);
-    [legL, legR].forEach((l) => {
-      const cf = M(new T.CylinderGeometry(0.26, 0.27, 0.12, 14), jeansD); cf.position.y = -1.6; l.add(cf);
-      const s = M(new T.CapsuleGeometry(0.17, 0.42, 6, 12), shoe); s.rotation.x = Math.PI / 2; s.scale.set(1.25, 1, 0.85); s.position.set(0, -1.78, 0.14); l.add(s);
-      const so = M(new T.BoxGeometry(0.42, 0.07, 0.86), sole); so.position.set(0, -1.93, 0.14); l.add(so);
-      const lc = M(new T.BoxGeometry(0.2, 0.03, 0.22), cord); lc.position.set(0, -1.62, 0.3); l.add(lc);
-      root.add(l);
-    });
-    let ph = 0, yaw = 0, tt = 0;
+<script>(function(){var self={_build3d:function(svg){
+    const q = (s) => svg.querySelector(s);
+    const legF = q('.plegF'), legB = q('.plegB'), armF = q('.parmF'), armB = q('.parmB'), head = q('.phead'), body = q('.pbody'), eyes = q('.peyes'), mN = q('.pmouthN'), mS = q('.pmouthS'), sh = q('.pshadow');
+    const rot = (el, a, cx, cy) => el.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' ' + cx + ' ' + cy + ')');
+    let ph = 0, tt = 0, blinkAt = 60, sm = null;
     const frame = (moving, air, dir, smile, spd) => {
-      const want = smile ? tS : tN; if (faceM.map !== want) { faceM.map = want; faceM.needsUpdate = true; }
-      const ty = moving ? dir * 0.7 : 0; yaw += (ty - yaw) * 0.12; root.rotation.y = yaw;
-      tt += 0.05;
-      if (air) { legL.rotation.x = -0.8; legR.rotation.x = 0.4; armL.rotation.x = -1.4; armR.rotation.x = -1.1; body.position.y = 0; }
-      else if (moving) {
-        ph += 0.17 + Math.min(spd, 40) * 0.006; const s = Math.sin(ph);
-        legL.rotation.x = s * 0.7; legR.rotation.x = -s * 0.7; armL.rotation.x = -s * 0.75; armR.rotation.x = s * 0.75;
-        body.position.y = Math.abs(Math.cos(ph)) * 0.14; body.rotation.x = 0.06; head.rotation.z = Math.sin(ph) * 0.04;
+      svg.style.transform = 'scaleX(' + dir + ')';
+      if (sm !== smile) { sm = smile; mN.style.display = smile ? 'none' : ''; mS.style.display = smile ? '' : 'none'; }
+      tt++;
+      if (tt === blinkAt) eyes.setAttribute('transform', 'translate(0 43.5) scale(1 .12) translate(0 -43.5)');
+      if (tt === blinkAt + 7) { eyes.removeAttribute('transform'); blinkAt = tt + 120 + Math.floor(Math.random() * 160); }
+      if (air) {
+        rot(legF, -32, 55.5, 107); rot(legB, 22, 45, 107); rot(armF, -70, 65, 78); rot(armB, -50, 35, 78);
+        body.setAttribute('transform', ''); rot(head, -4, 50, 68); sh.setAttribute('rx', 14);
+      } else if (moving) {
+        ph += 0.2 + Math.min(spd, 40) * 0.008; const s = Math.sin(ph);
+        rot(legF, s * 28, 55.5, 107); rot(legB, -s * 28, 45, 107); rot(armF, -s * 34, 65, 78); rot(armB, s * 34, 35, 78);
+        body.setAttribute('transform', 'translate(0 ' + (-Math.abs(Math.cos(ph)) * 3.2).toFixed(2) + ') rotate(4 50 140)');
+        rot(head, Math.sin(ph) * 3, 50, 68); sh.setAttribute('rx', 21 - Math.abs(Math.cos(ph)) * 3);
       } else {
-        legL.rotation.x *= 0.8; legR.rotation.x *= 0.8; armL.rotation.x *= 0.8; armR.rotation.x *= 0.8; body.rotation.x *= 0.8;
-        body.position.y = Math.sin(tt) * 0.03; head.rotation.z = Math.sin(tt * 0.6) * 0.04;
+        rot(legF, 0, 55.5, 107); rot(legB, 0, 45, 107); rot(armF, Math.sin(tt * 0.04) * 3, 65, 78); rot(armB, -Math.sin(tt * 0.04) * 3, 35, 78);
+        body.setAttribute('transform', 'translate(0 ' + (Math.sin(tt * 0.05) * 0.7).toFixed(2) + ')'); rot(head, Math.sin(tt * 0.03) * 2.5, 50, 68); sh.setAttribute('rx', 21);
       }
-      r.render(sc, cam);
     };
-    r.render(sc, cam);
     return { frame: frame };}};
     const d = document, w = window;
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
-    const img = m.querySelector('.minifb');
-    const H = 102, W = 70;
-    let g3 = null;
-    try { if (w.THREE) g3 = self._build3d(m.querySelector('.minic')); } catch (err) { g3 = null; }
-    if (g3) m.classList.remove('nogl');
+    const H = 114, W = 76;
+    const g3 = self._build3d(m.querySelector('.pet'));
+    const img = { style: {} };
+    const fps = d.querySelectorAll('.fp'); let fpi = 0, fpd = 0, fpSide = 1, lx = 0, ly = 0;
+    const touch = !(w.matchMedia && w.matchMedia('(hover: hover)').matches);
+    let lastScroll = w.scrollY, scrollV = 0, roamX = 0;
     let x = 0, y = 0, px = -1, py = -1, on = false, raf = 0, dir = 1, f = 0, cur = null, hop = 0, patrol = 1;
     const lines = () => {
       const out = [];
@@ -282,8 +279,8 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       m.classList.add('on', 'jump'); setTimeout(() => m.classList.remove('jump'), 800);
     };
     const mm = (e) => { px = e.clientX; py = e.clientY; if (!on) start(); };
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY - 60; if (!on) start(); } };
-    const sc = () => { if (!on && w.scrollY > 200) start(); };
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY; if (!on) start(); } };
+    const sc = () => { if (!on && (touch || w.scrollY > 200)) start(); };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
     w.addEventListener('scroll', sc, { passive: true });
@@ -309,7 +306,13 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
         }
         if (cur) { lineY(cur); tx = Math.min(Math.max(px >= 0 ? px : x, cur.x1 + 16), cur.x2 - 16); ty = cur.y; }
       } else { cur = null; }
-      if (ty === undefined) { tx = (px >= 0 ? px : x) + 34; ty = (py >= 0 ? py : y) + 96; }
+      const sy = w.scrollY; scrollV = scrollV * 0.85 + Math.abs(sy - lastScroll) * 0.15; lastScroll = sy;
+      if (ty === undefined) {
+        if (touch) {
+          if (px >= 0) { tx = px; ty = py; if (Math.abs(px - x) < 8 && Math.abs(py - y) < 8) { px = -1; py = -1; } }
+          else { if (!roamX || Math.abs(roamX - x) < 10) roamX = 40 + Math.random() * (vw - 80); tx = scrollV > 1 ? x + (roamX > x ? 1 : -1) * Math.min(scrollV * 2, 40) : roamX; ty = vh - 18; }
+        } else { tx = (px >= 0 ? px : x) + 34; ty = (py >= 0 ? py : y) + 104; }
+      }
       tx = Math.min(Math.max(tx, 24), vw - 24); ty = Math.min(Math.max(ty, 70), vh - 2);
       const dx = tx - x, dy = ty - y;
       x += dx * 0.07; y += dy * (rd ? 0.18 : 0.07);
@@ -318,7 +321,9 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       if (!g3) img.style.transform = 'scaleX(' + dir + ')';
       const lift = air ? Math.min(Math.abs(dy), 40) * 0.6 : 0;
       m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H - lift) + 'px)';
-      const moving = Math.abs(dx) + Math.abs(dy) > 2.2;
+      const moving = Math.abs(dx) + Math.abs(dy) > 2.2 || (touch && scrollV > 2);
+      if (moving && !air) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
+      lx = x; ly = y;
       if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
       m.classList.toggle('smile', rd);
       if (g3) g3.frame(moving && !air, air, dir, rd, Math.abs(dx) + Math.abs(dy));
