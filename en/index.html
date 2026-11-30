@@ -45,7 +45,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 .growth{transform:scale(1.25);display:flex;flex-direction:column;align-items:center;gap:6px;perspective:420px;width:180px}.arrows{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:500;color:#E5E5E5;height:44px;align-items:flex-end;margin-bottom:4px}.arrows span{animation:rise 2.4s ease-in-out infinite}.arrows span:nth-child(2){animation-delay:.4s}.arrows span:nth-child(3){animation-delay:.8s}@keyframes rise{0%,100%{transform:translateY(4px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}
 .g3d{transform-style:preserve-3d;animation:spin 9s linear infinite}.g3d span{display:block;font-family:Lora,serif;font-weight:700;font-size:34px;letter-spacing:.04em;color:#F2F2F2;text-shadow:1px 1px 0 #BDBDBD,2px 2px 0 #9A9A9A,3px 3px 0 #7A7A7A,4px 4px 0 #5C5C5C,5px 5px 0 #444,6px 6px 10px rgba(0,0,0,.6)}@keyframes spin{to{transform:rotateY(360deg)}}
 .np{animation:pulse 2.2s ease-in-out infinite}.flow{stroke-dasharray:4 6;animation:flowa 3s linear infinite}@keyframes flowa{to{stroke-dashoffset:-40}}.rub{animation:float 4s ease-in-out infinite}
-.mini{position:fixed;left:0;top:0;width:44px;height:64px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minic{width:100%;height:100%;display:none}.mini.nogl .minic{display:none}.mini:not(.nogl) .minic{display:block}.mini:not(.nogl) .minifb{display:none}.minifb{width:40%;height:100%;margin:0 auto;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.nogl.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.nogl.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
+.mini{position:fixed;left:0;top:0;width:70px;height:102px;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s;will-change:transform}.mini.on{opacity:1}.minib{width:100%;height:100%;transform-origin:50% 100%}.minic{width:100%;height:100%;display:none}.mini.nogl .minic{display:none}.mini:not(.nogl) .minic{display:block}.mini:not(.nogl) .minifb{display:none}.minifb{width:40%;height:100%;margin:0 auto;display:block;filter:grayscale(1) contrast(1.1) drop-shadow(0 6px 8px rgba(0,0,0,.55))}.mini.nogl.run .minib{animation:run .3s ease-in-out infinite alternate}.mini.nogl.idle .minib{animation:breathe 2.2s ease-in-out infinite}.mini.jump .minib{animation:jump .8s cubic-bezier(.3,1.6,.5,1)}
 @keyframes run{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-9px) rotate(7deg)}}@keyframes breathe{50%{transform:scaleY(.96) translateY(1px)}}@keyframes jump{0%{transform:scale(.3) translateY(0)}45%{transform:scale(1.15) translateY(-60px) rotate(-12deg)}100%{transform:scale(1) translateY(0)}}
 .illo{transition:filter .8s}.illo.lit{filter:sepia(1) saturate(5) hue-rotate(var(--h)) brightness(1.1) drop-shadow(0 0 18px var(--c))}
 </style>
@@ -65,7 +65,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 <path class="curve" pathLength="1" vector-effect="non-scaling-stroke" style="animation-delay: 3.2s" d="M-40 6000C240 5820 480 6300 700 6080S960 5960 1040 6140"/>
 </svg>
 
-<div class="mini nogl" aria-hidden="true"><div class="minib"><canvas class="minic" width="88" height="128"></canvas><img class="minifb" src="../assets/mini.png" alt=""></div></div>
+<div class="mini nogl" aria-hidden="true"><div class="minib"><canvas class="minic" width="140" height="204"></canvas><img class="minifb" src="../assets/mini.png" alt=""></div></div>
 <div class="wrap" style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; font-size: 15px">
 <a class="navl" href="#cases" style="padding: 12px 8px">Cases</a><a class="navl" href="#awards" style="padding: 12px 8px">Awards</a><a class="navl" href="https://t.me/Deil_lme" style="padding: 12px 8px">Telegram</a><a class="navl" href="https://i-am-novikov-maxim.ru/" style="padding: 12px 8px" data-l="LANGSW">Русский</a>
 </div>
@@ -196,9 +196,9 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
 <script>(function(){var self={_build3d:function(canvas){
     const T = window.THREE;
     const r = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(44, 64, false);
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); r.setSize(70, 102, false);
     const sc = new T.Scene();
-    const cam = new T.PerspectiveCamera(30, 44 / 64, 0.1, 100); cam.position.set(0, 3.15, 12.6); cam.lookAt(0, 3.15, 0);
+    const cam = new T.PerspectiveCamera(30, 70 / 102, 0.1, 100); cam.position.set(0, 3.15, 12.6); cam.lookAt(0, 3.15, 0);
     sc.add(new T.HemisphereLight(0xffffff, 0x3a3a3a, 1.5));
     const dl = new T.DirectionalLight(0xffffff, 2.0); dl.position.set(4, 7, 9); sc.add(dl);
     const rim = new T.DirectionalLight(0xffffff, 0.8); rim.position.set(-5, 3, -6); sc.add(rim);
@@ -264,7 +264,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
     const img = m.querySelector('.minifb');
-    const H = 64, W = 44;
+    const H = 102, W = 70;
     let g3 = null;
     try { if (w.THREE) g3 = self._build3d(m.querySelector('.minic')); } catch (err) { g3 = null; }
     if (g3) m.classList.remove('nogl');
@@ -309,7 +309,7 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
         }
         if (cur) { lineY(cur); tx = Math.min(Math.max(px >= 0 ? px : x, cur.x1 + 16), cur.x2 - 16); ty = cur.y; }
       } else { cur = null; }
-      if (ty === undefined) { tx = (px >= 0 ? px : x) + 22; ty = (py >= 0 ? py : y) + 60; }
+      if (ty === undefined) { tx = (px >= 0 ? px : x) + 34; ty = (py >= 0 ? py : y) + 96; }
       tx = Math.min(Math.max(tx, 24), vw - 24); ty = Math.min(Math.max(ty, 70), vh - 2);
       const dx = tx - x, dy = ty - y;
       x += dx * 0.07; y += dy * (rd ? 0.18 : 0.07);
