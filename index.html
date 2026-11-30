@@ -259,11 +259,13 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
     const d = document, w = window;
     if (w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const m = d.querySelector('.mini'); if (!m) return;
-    const H = 114, W = 76;
+    const touchDev = !(w.matchMedia && w.matchMedia('(hover: hover)').matches);
+    const H = touchDev ? 84 : 114, W = touchDev ? 56 : 76;
+    if (touchDev) { m.style.width = W + 'px'; m.style.height = H + 'px'; }
     const g3 = self._build3d(m.querySelector('.pet'));
     const img = { style: {} };
     const fps = d.querySelectorAll('.fp'); let fpi = 0, fpd = 0, fpSide = 1, lx = 0, ly = 0;
-    const touch = !(w.matchMedia && w.matchMedia('(hover: hover)').matches);
+    const touch = touchDev; let scrollDir = -1;
     let lastScroll = w.scrollY, scrollV = 0, roamX = 0;
     let x = 0, y = 0, px = -1, py = -1, on = false, raf = 0, dir = 1, f = 0, cur = null, hop = 0, patrol = 1;
     const lines = () => {
@@ -279,7 +281,8 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
       m.classList.add('on', 'jump'); setTimeout(() => m.classList.remove('jump'), 800);
     };
     const mm = (e) => { px = e.clientX; py = e.clientY; if (!on) start(); };
-    const tm = (e) => { const t = e.touches && e.touches[0]; if (t) { px = t.clientX; py = t.clientY; if (!on) start(); } };
+    const tm = (e) => { const t = e.touches && e.touches[0]; if (!t) return; if (!on) { start(); return; }
+      const r = m.getBoundingClientRect(); if (t.clientX > r.left - 10 && t.clientX < r.right + 10 && t.clientY > r.top - 10 && t.clientY < r.bottom + 10) { m.classList.add('jump'); setTimeout(() => m.classList.remove('jump'), 800); } };
     const sc = () => { if (!on && (touch || w.scrollY > 200)) start(); };
     w.addEventListener('mousemove', mm, { passive: true });
     w.addEventListener('touchstart', tm, { passive: true });
@@ -306,23 +309,22 @@ body{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transpar
         }
         if (cur) { lineY(cur); tx = Math.min(Math.max(px >= 0 ? px : x, cur.x1 + 16), cur.x2 - 16); ty = cur.y; }
       } else { cur = null; }
-      const sy = w.scrollY; scrollV = scrollV * 0.85 + Math.abs(sy - lastScroll) * 0.15; lastScroll = sy;
+      const sy = w.scrollY; if (sy !== lastScroll) scrollDir = sy > lastScroll ? -1 : 1; scrollV = scrollV * 0.85 + Math.abs(sy - lastScroll) * 0.15; lastScroll = sy;
       if (ty === undefined) {
         if (touch) {
-          if (px >= 0) { tx = px; ty = py; if (Math.abs(px - x) < 8 && Math.abs(py - y) < 8) { px = -1; py = -1; } }
-          else { if (!roamX || Math.abs(roamX - x) < 10) roamX = 40 + Math.random() * (vw - 80); tx = scrollV > 1 ? x + (roamX > x ? 1 : -1) * Math.min(scrollV * 2, 40) : roamX; ty = vh - 18; }
+          tx = vw - W / 2 - 6; ty = vh - 8;
         } else { tx = (px >= 0 ? px : x) + 34; ty = (py >= 0 ? py : y) + 104; }
       }
       tx = Math.min(Math.max(tx, 24), vw - 24); ty = Math.min(Math.max(ty, 70), vh - 2);
       const dx = tx - x, dy = ty - y;
       x += dx * 0.07; y += dy * (rd ? 0.18 : 0.07);
       air = rd && Math.abs(dy) > 4;
-      if (Math.abs(dx) > 1.5) dir = dx > 0 ? 1 : -1;
+      if (Math.abs(dx) > 1.5) dir = dx > 0 ? 1 : -1; else if (touch && !rd && scrollV > 2) dir = scrollDir;
       if (!g3) img.style.transform = 'scaleX(' + dir + ')';
       const lift = air ? Math.min(Math.abs(dy), 40) * 0.6 : 0;
       m.style.transform = 'translate(' + (x - W / 2) + 'px,' + (y - H - lift) + 'px)';
       const moving = Math.abs(dx) + Math.abs(dy) > 2.2 || (touch && scrollV > 2);
-      if (moving && !air) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
+      if (moving && !air && !touch) { fpd += Math.hypot(x - lx, y - ly); if (fpd > 16) { fpd = 0; const el = fps[fpi++ % fps.length]; fpSide = -fpSide; el.classList.remove('go'); void el.offsetWidth; el.style.transform = 'translate(' + (x - 3 + fpSide * 6) + 'px,' + (y - 2) + 'px)'; el.classList.add('go'); } }
       lx = x; ly = y;
       if (!m.classList.contains('jump')) { m.classList.toggle('run', moving && !air); m.classList.toggle('idle', !moving && !air); }
       m.classList.toggle('smile', rd);
