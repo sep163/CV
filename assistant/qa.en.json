@@ -1,0 +1,975 @@
+[
+ {
+  "k": [
+   "hide",
+   "go away",
+   "leave me",
+   "get lost",
+   "disappear",
+   "step aside",
+   "dont bother",
+   "stay away"
+  ],
+  "a": "Okay, hiding. I will peek from the edge of the screen, but never where you are looking. Use the \"Call back\" button at the bottom to bring me back.",
+  "act": "hide"
+ },
+ {
+  "k": [
+   "age",
+   "how old",
+   "born",
+   "birthday",
+   "birth date",
+   "years old"
+  ],
+  "a": "I do not discuss age. Ask me about experience, stack or projects instead."
+ },
+ {
+  "k": [
+   "family",
+   "married",
+   "wife",
+   "girlfriend",
+   "personal",
+   "politic",
+   "religio",
+   "nationality"
+  ],
+  "a": "I keep personal life and politics out of this. Let us talk about work, projects and skills."
+ },
+ {
+  "k": [
+   "phone",
+   "address",
+   "where do you live",
+   "city",
+   "location",
+   "where are you from"
+  ],
+  "a": "I do not publish my phone or address. The easiest way is Telegram: the link is in the top menu."
+ },
+ {
+  "k": [
+   "hi",
+   "hello",
+   "hey",
+   "greetings",
+   "good morning",
+   "good evening"
+  ],
+  "a": "Hi! You have reached my site. Ask about experience, projects or stack, or say \"hide\" and I will stay out of the way."
+ },
+ {
+  "k": [
+   "who are you",
+   "about you",
+   "yourself",
+   "introduce",
+   "tell me about"
+  ],
+  "a": "I am the assistant of Maxim Novikov. Maxim is looking for a data and product analyst role: metrics, A/B tests, SQL, funnels, AI automation."
+ },
+ {
+  "k": [
+   "name",
+   "called"
+  ],
+  "a": "Maxim Novikov. I am his little assistant."
+ },
+ {
+  "k": [
+   "looking for",
+   "vacancy",
+   "position",
+   "job",
+   "role",
+   "hiring for",
+   "want to work"
+  ],
+  "a": "I am looking for a data and product analyst role: metrics, A/B tests, SQL, funnels, dashboards. A good fit where analytics meets automation."
+ },
+ {
+  "k": [
+   "why hire",
+   "why you",
+   "why analyst",
+   "why should"
+  ],
+  "a": "Because I have already done what analyst vacancies ask for: metrics and funnels, A/B tests, SQL and Python, Excel reports. It is all in the cases above."
+ },
+ {
+  "k": [
+   "right now",
+   "currently",
+   "what do you do",
+   "at the moment"
+  ],
+  "a": "Right now I am a growth analyst at AIRuntime and a student of Economics Analytics at HSE University."
+ },
+ {
+  "k": [
+   "before",
+   "previous",
+   "where did you work",
+   "work experience",
+   "career",
+   "worked at"
+  ],
+  "a": "Before: ATK Consulting (analyst intern, Aug-Oct 2026) and Autogent (data analyst, AI solutions, Mar-Jul 2026). Now AIRuntime."
+ },
+ {
+  "k": [
+   "years of experience",
+   "how much experience",
+   "seniority"
+  ],
+  "a": "Hands-on experience since 2026: consulting (ATK), AI automation (Autogent), growth (AIRuntime), plus my own projects."
+ },
+ {
+  "k": [
+   "strength",
+   "strong side",
+   "advantage",
+   "good at",
+   "what makes you"
+  ],
+  "a": "I take a task from a business question to data, a pipeline and a conclusion. You can see it in Autogent and AIRuntime: I both measured and automated."
+ },
+ {
+  "k": [
+   "weakness",
+   "weak side",
+   "downside",
+   "shortcoming"
+  ],
+  "a": "Little experience in a large corporation: mostly consulting, small business and my own projects. In return, I get into a new stack quickly."
+ },
+ {
+  "k": [
+   "goal",
+   "dream",
+   "plans",
+   "five years",
+   "want to grow",
+   "career goal"
+  ],
+  "a": "I want to grow in product and data analytics, including fintech and big tech."
+ },
+ {
+  "k": [
+   "study",
+   "studies",
+   "education",
+   "university",
+   "hse",
+   "student",
+   "degree"
+  ],
+  "a": "I study Economics Analytics at HSE University, third year. Econometrics, statistics and macro go hand in hand with practice."
+ },
+ {
+  "k": [
+   "econometric",
+   "ols",
+   "panel",
+   "regression",
+   "inflation",
+   "monetary"
+  ],
+  "a": "In the econometrics course I did a study with OLS and panel regressions on monetary policy, inflation and growth."
+ },
+ {
+  "k": [
+   "power bi",
+   "powerbi",
+   "dashboard",
+   "bi",
+   "visualization",
+   "tableau",
+   "datalens"
+  ],
+  "a": "In BI I used Power BI: the final course project with a dashboard. I have not used Tableau or DataLens directly, but similar tools are quick for me."
+ },
+ {
+  "k": [
+   "atk",
+   "consulting",
+   "consultant",
+   "internship",
+   "intern"
+  ],
+  "a": "ATK Consulting: management consulting, I was an analyst intern (Aug-Oct 2026). Excel analytics of headcount and procurement benchmarking for an industrial client."
+ },
+ {
+  "k": [
+   "headcount",
+   "repair",
+   "shift",
+   "optimization",
+   "staffing"
+  ],
+  "a": "I reconciled headcount data for three plants in Excel and estimated the optimization potential from shift schedules: 2/2, 5/2, day/night."
+ },
+ {
+  "k": [
+   "benchmark",
+   "procurement",
+   "questionnaire",
+   "survey",
+   "purchasing"
+  ],
+  "a": "I built a consolidated questionnaire database with statistics for procurement benchmarking and prepared findings for the client presentation."
+ },
+ {
+  "k": [
+   "org structure",
+   "organization chart",
+   "org chart"
+  ],
+  "a": "At ATK I laid out the maintenance org structure in the company template."
+ },
+ {
+  "k": [
+   "nda",
+   "client",
+   "plant",
+   "factory",
+   "enterprise"
+  ],
+  "a": "The ATK client is under NDA, so I do not name it. I can only say it is an industrial client."
+ },
+ {
+  "k": [
+   "kamaz",
+   "logistic",
+   "workshop"
+  ],
+  "a": "HSE workshop: a project on KAMAZ external logistics. I will share details in person."
+ },
+ {
+  "k": [
+   "presentation",
+   "powerpoint",
+   "slide",
+   "deck"
+  ],
+  "a": "I prepared findings for a client presentation in PowerPoint."
+ },
+ {
+  "k": [
+   "report",
+   "reporting",
+   "reports"
+  ],
+  "a": "Reports: Excel pivots and findings for a client presentation, a Power BI dashboard in a course."
+ },
+ {
+  "k": [
+   "excel",
+   "vlookup",
+   "xlookup",
+   "pivot",
+   "spreadsheet",
+   "index match"
+  ],
+  "a": "Excel: pivot tables, VLOOKUP, INDEX+MATCH. I built databases and recalculations for three plants."
+ },
+ {
+  "k": [
+   "sql",
+   "query",
+   "queries",
+   "postgres",
+   "clickhouse",
+   "sqlite",
+   "database"
+  ],
+  "a": "SQL: PostgreSQL, ClickHouse and SQLite. I write queries for metrics, funnels and cohorts."
+ },
+ {
+  "k": [
+   "python",
+   "pandas",
+   "script",
+   "scripting"
+  ],
+  "a": "Python: data analysis, ML, bots and FastAPI backends. I wrote my trading bot in Python."
+ },
+ {
+  "k": [
+   "a/b",
+   "ab test",
+   "experiment",
+   "hypothes",
+   "split test"
+  ],
+  "a": "A/B: at AIRuntime I ran 10+ working growth hypothesis tests on organic traffic, and at Autogent I compared agent versions."
+ },
+ {
+  "k": [
+   "statistic",
+   "significance",
+   "p-value",
+   "correlation",
+   "confidence interval"
+  ],
+  "a": "Statistics and econometrics from my studies: OLS, panel regressions. In A/B tests I work with metrics and statistical conclusions."
+ },
+ {
+  "k": [
+   "metric",
+   "retention",
+   "churn",
+   "dau",
+   "mau",
+   "ltv",
+   "conversion"
+  ],
+  "a": "I measured retention, churn and DAU/MAU at Autogent, and funnels and conversions in Yandex Metrica at AIRuntime."
+ },
+ {
+  "k": [
+   "funnel",
+   "metrica",
+   "utm",
+   "traffic",
+   "web analytics"
+  ],
+  "a": "A funnel in Yandex Metrica with UTM tags: I see where users drop off and test hypotheses."
+ },
+ {
+  "k": [
+   "ml",
+   "machine learning",
+   "model",
+   "lightgbm",
+   "walk-forward",
+   "boosting"
+  ],
+  "a": "ML: LightGBM with walk-forward validation in my trading bot. In analytics I use models where they beat simple rules."
+ },
+ {
+  "k": [
+   "llm",
+   "agent",
+   "gpt",
+   "neural",
+   "ai"
+  ],
+  "a": "LLM agents and data pipelines on n8n, Qdrant and PostgreSQL. I measured the effect of agents with retention, churn and A/B tests."
+ },
+ {
+  "k": [
+   "n8n",
+   "automation",
+   "pipeline",
+   "workflow",
+   "integration"
+  ],
+  "a": "I automate routine work: LLM agents, n8n pipelines, mailings, bots. At Autogent I did it for small business clients."
+ },
+ {
+  "k": [
+   "rag",
+   "qdrant",
+   "vector",
+   "embedding",
+   "knowledge base"
+  ],
+  "a": "RAG on Qdrant: search over a client knowledge base for an LLM agent."
+ },
+ {
+  "k": [
+   "fastapi",
+   "api",
+   "backend"
+  ],
+  "a": "FastAPI for services around agents and Next.js route handlers on the automation platform."
+ },
+ {
+  "k": [
+   "docker",
+   "vps",
+   "server",
+   "deploy",
+   "hosting"
+  ],
+  "a": "I ran my own services on a VPS and used Docker Compose for the platform local database."
+ },
+ {
+  "k": [
+   "git",
+   "github",
+   "repo",
+   "repository"
+  ],
+  "a": "I keep code on GitHub and this site is published from there. The automation platform lives in a private repository."
+ },
+ {
+  "k": [
+   "stack",
+   "tool",
+   "technolog",
+   "skill",
+   "skills",
+   "tools",
+   "what can you"
+  ],
+  "a": "Data: SQL (PostgreSQL, ClickHouse, SQLite), Python, Excel, Power BI, Yandex Metrica. Analytics: A/B, metrics, funnels. Automation: n8n, LLM agents, Qdrant, FastAPI."
+ },
+ {
+  "k": [
+   "airflow",
+   "dbt",
+   "spark",
+   "kafka",
+   "hadoop",
+   "looker",
+   "superset",
+   "metabase",
+   "stata",
+   "snowflake",
+   "bigquery",
+   "redshift"
+  ],
+  "a": "This tool is not on my list, but it is close to what I have used, so I will manage and ramp up quickly. A test task can confirm it."
+ },
+ {
+  "k": [
+   "other stack",
+   "not used",
+   "unfamiliar",
+   "similar",
+   "not on your list",
+   "can you handle",
+   "will you manage"
+  ],
+  "a": "If a tool is not on my list but is similar to what I have used, I will manage: I ramp up fast, like with n8n, Qdrant and LightGBM.",
+  "act": "similar"
+ },
+ {
+  "k": [
+   "learn fast",
+   "quick learner",
+   "how do you learn"
+  ],
+  "a": "I learn by doing: I take a task and figure it out in practice, as with n8n, Qdrant and LightGBM."
+ },
+ {
+  "k": [
+   "use ai",
+   "chatgpt",
+   "claude",
+   "ai tools"
+  ],
+  "a": "I use AI tools at work, but I always verify the result against the data."
+ },
+ {
+  "k": [
+   "autogent",
+   "practice"
+  ],
+  "a": "Autogent: a small AI automation practice for small and medium businesses, Mar-Jul 2026, several clients. My role: data analyst, AI solutions."
+ },
+ {
+  "k": [
+   "full cycle",
+   "requirements",
+   "prototype",
+   "demo"
+  ],
+  "a": "At Autogent I ran projects from the client pain and requirements to a prototype, a demo and iterations."
+ },
+ {
+  "k": [
+   "mailing",
+   "listmonk",
+   "email",
+   "fansdream",
+   "auction"
+  ],
+  "a": "Mailings for the sports lot auction fansdream.ru: self-hosted on a VPS with Listmonk and PostgreSQL, driven by n8n."
+ },
+ {
+  "k": [
+   "hackathon",
+   "skynet",
+   "first place",
+   "1st place",
+   "calls",
+   "feedback"
+  ],
+  "a": "SkyNet Signal: an AI agents hackathon, our team took 1st place with call review and operator feedback."
+ },
+ {
+  "k": [
+   "award",
+   "achievement",
+   "prize",
+   "win",
+   "won"
+  ],
+  "a": "1st place at SkyNet Signal, a finalist prize winner at Finopolis 365. Details are in the Awards section."
+ },
+ {
+  "k": [
+   "airuntime",
+   "builder"
+  ],
+  "a": "AIRuntime: an AI builder of websites and Telegram bots. I have been a growth analyst there since November 2026."
+ },
+ {
+  "k": [
+   "growth",
+   "promotion",
+   "acquisition",
+   "marketing"
+  ],
+  "a": "Growth at AIRuntime: I defined the audience, picked the main channel, ran 10+ A/B tests and track the funnel in Metrica."
+ },
+ {
+  "k": [
+   "avito",
+   "channel",
+   "auto-reply"
+  ],
+  "a": "The main AIRuntime channel is Avito with an auto-reply bot. Other channels are tested on a small budget."
+ },
+ {
+  "k": [
+   "540",
+   "paying",
+   "users",
+   "customers"
+  ],
+  "a": "540 paying users in the first month after the AIRuntime launch."
+ },
+ {
+  "k": [
+   "custdev",
+   "interview",
+   "audience",
+   "target"
+  ],
+  "a": "I defined the AIRuntime target audience through CustDev and the first sales."
+ },
+ {
+  "k": [
+   "product"
+  ],
+  "a": "On my resume I am a \"data and product analyst\": audience, funnels, hypotheses and product metrics, as at AIRuntime."
+ },
+ {
+  "k": [
+   "infoproduct",
+   "content",
+   "account",
+   "youtube",
+   "instagram"
+  ],
+  "a": "Among my own projects in the Product and growth block: infoproducts and content accounts with auto-posting."
+ },
+ {
+  "k": [
+   "snabradar",
+   "tender",
+   "procurement radar"
+  ],
+  "a": "SnabRadar is in the Product and growth block: open the row to see what it is."
+ },
+ {
+  "k": [
+   "trading",
+   "bot",
+   "trade",
+   "moex",
+   "exchange",
+   "algo",
+   "invest",
+   "stocks"
+  ],
+  "a": "A trading bot on the T-Invest API: Python, LightGBM, walk-forward validation. I also trade on the Moscow Exchange myself."
+ },
+ {
+  "k": [
+   "fintech",
+   "finance"
+  ],
+  "a": "Fintech: a trading bot, a digital financial asset for Finopolis 365 and a blog on algorithmic trading. I want to grow there."
+ },
+ {
+  "k": [
+   "finopolis",
+   "dfa",
+   "edutoken",
+   "token"
+  ],
+  "a": "EduToken: a digital financial asset for education, a finalist prize winner at Finopolis 365."
+ },
+ {
+  "k": [
+   "pulse",
+   "blog",
+   "articles",
+   "writing"
+  ],
+  "a": "I run a blog about algorithmic trading in T-Pulse (hse_student)."
+ },
+ {
+  "k": [
+   "platform",
+   "cabinet",
+   "dashboard",
+   "catalog"
+  ],
+  "a": "The automation platform: catalog, order, payment, rollout, monitoring and support. All bots and agents are built and supported by the platform team."
+ },
+ {
+  "k": [
+   "code",
+   "private",
+   "screenshot",
+   "show",
+   "closed"
+  ],
+  "a": "The automation platform is a private project and I do not publish the code. Screenshots are available in the Automation platform block via the button."
+ },
+ {
+  "k": [
+   "next",
+   "react",
+   "typescript",
+   "rls",
+   "isolation"
+  ],
+  "a": "The platform: Next.js, React, TypeScript, PostgreSQL. Client data is isolated at the database level (RLS); payments and secrets are handled separately."
+ },
+ {
+  "k": [
+   "qualifier",
+   "lead",
+   "crm",
+   "telegram bot",
+   "webhook"
+  ],
+  "a": "A Telegram agent qualifies leads, keeps the dialog state and hands the finished lead to a CRM. It is part of the automation platform."
+ },
+ {
+  "k": [
+   "creator",
+   "influencer",
+   "payout",
+   "referral"
+  ],
+  "a": "The creator cabinet: link, attribution funnel, clients, payout ledger and payout requests for self-employed people and sole proprietors."
+ },
+ {
+  "k": [
+   "payment",
+   "pay",
+   "secret",
+   "keys",
+   "access"
+  ],
+  "a": "On the platform payments are provider-agnostic and secrets live in an external vault; the database holds only a reference."
+ },
+ {
+  "k": [
+   "3d",
+   "print",
+   "printer",
+   "creality",
+   "petg"
+  ],
+  "a": "3D printing: my own micro-production on a Creality K1C with PETG, the full cycle from model to product to sale."
+ },
+ {
+  "k": [
+   "gazprom",
+   "event",
+   "cluster"
+  ],
+  "a": "At a closed Gazprom Neft IT cluster event I printed neural-network-generated models on the spot."
+ },
+ {
+  "k": [
+   "sigma",
+   "community",
+   "3σ"
+  ],
+  "a": "I am a co-founder of the 3σ community."
+ },
+ {
+  "k": [
+   "hobby",
+   "hobbies",
+   "free time",
+   "spare time",
+   "interests"
+  ],
+  "a": "3D printing, trading on the exchange, my own projects and a blog about algorithmic trading."
+ },
+ {
+  "k": [
+   "proud",
+   "favorite",
+   "favourite",
+   "best project"
+  ],
+  "a": "If I had to pick one, the automation platform: the whole path from catalog to rollout and monitoring."
+ },
+ {
+  "k": [
+   "case",
+   "projects",
+   "portfolio",
+   "examples",
+   "work samples"
+  ],
+  "a": "Cases are grouped into five areas below. Click a row to expand it. Want to start with AI automation or growth analytics?"
+ },
+ {
+  "k": [
+   "contact",
+   "reach",
+   "write",
+   "telegram",
+   "email",
+   "message"
+  ],
+  "a": "The easiest way is Telegram: the link is in the top menu. The resume can be viewed and downloaded via the \"Resume\" link."
+ },
+ {
+  "k": [
+   "resume",
+   "cv",
+   "pdf",
+   "download"
+  ],
+  "a": "Resume: the \"Resume\" link in the top menu offers a preview and a PDF."
+ },
+ {
+  "k": [
+   "salary",
+   "pay",
+   "rate",
+   "compensation",
+   "money"
+  ],
+  "a": "We can discuss terms in person: write to me on Telegram."
+ },
+ {
+  "k": [
+   "remote",
+   "office",
+   "hybrid",
+   "format",
+   "relocation",
+   "schedule"
+  ],
+  "a": "We can discuss the work format and location in person: write to me on Telegram."
+ },
+ {
+  "k": [
+   "start date",
+   "when can you start",
+   "available",
+   "join"
+  ],
+  "a": "We can discuss the start date in person: write to me on Telegram."
+ },
+ {
+  "k": [
+   "full-time",
+   "part-time",
+   "full time",
+   "part time",
+   "intern"
+  ],
+  "a": "I am looking for an analyst job; the format (internship, part-time or full-time) we can discuss in person."
+ },
+ {
+  "k": [
+   "language",
+   "english",
+   "speak"
+  ],
+  "a": "The site and the resume come in Russian and English. My English is best shown in conversation."
+ },
+ {
+  "k": [
+   "interview",
+   "call",
+   "meeting",
+   "talk",
+   "chat with you"
+  ],
+  "a": "Happy to have a call: write to me on Telegram and we will agree on a time."
+ },
+ {
+  "k": [
+   "test task",
+   "assignment",
+   "case interview",
+   "take-home"
+  ],
+  "a": "Happy to discuss a test assignment on Telegram."
+ },
+ {
+  "k": [
+   "reference",
+   "recommendation",
+   "review"
+  ],
+  "a": "Recommendations are best arranged in person on Telegram."
+ },
+ {
+  "k": [
+   "why did you leave",
+   "left autogent",
+   "fired",
+   "quit"
+  ],
+  "a": "Details about changing jobs are best discussed in person on Telegram."
+ },
+ {
+  "k": [
+   "team",
+   "teamwork",
+   "soft skills",
+   "collaborat",
+   "communication"
+  ],
+  "a": "I have worked in teams at hackathons, in consulting and on study projects. I like it when the task and the metric are clear to everyone."
+ },
+ {
+  "k": [
+   "site",
+   "website",
+   "how is it made",
+   "built with",
+   "html"
+  ],
+  "a": "The site is static: HTML and CSS, the little character is drawn in SVG, and it is published via GitHub Pages."
+ },
+ {
+  "k": [
+   "character",
+   "mascot",
+   "guy",
+   "boy",
+   "little"
+  ],
+  "a": "I am the little assistant. I run around the site, tell you about the open block when clicked, and hide on request."
+ },
+ {
+  "k": [
+   "data",
+   "collect",
+   "privacy",
+   "cookie",
+   "tracking"
+  ],
+  "a": "I collect and store nothing. This chat stays in your browser and is not sent anywhere."
+ },
+ {
+  "k": [
+   "are you a bot",
+   "are you ai",
+   "robot",
+   "are you human",
+   "real person"
+  ],
+  "a": "I am not a neural network: I answer from templates in a file on GitHub, with no external requests. If there is no answer, better write to Maxim on Telegram."
+ },
+ {
+  "k": [
+   "how to configure",
+   "where are answers",
+   "qa.json",
+   "template",
+   "edit answers"
+  ],
+  "a": "Answers live in assistant/qa.en.json in the site repository on GitHub and can be edited without code."
+ },
+ {
+  "k": [
+   "who made",
+   "who built",
+   "author",
+   "creator of the site"
+  ],
+  "a": "The site was made for Maxim; the source lives in the GitHub repository sep163/CV."
+ },
+ {
+  "k": [
+   "photo",
+   "picture",
+   "portrait"
+  ],
+  "a": "The portrait at the top is drawn in line art from a photo of Maxim."
+ },
+ {
+  "k": [
+   "help",
+   "what can you do",
+   "what can i ask",
+   "suggest"
+  ],
+  "a": "Ask about experience, projects, stack, education, contacts or the resume. Or say \"hide\"."
+ },
+ {
+  "k": [
+   "thanks",
+   "thank",
+   "cool",
+   "great",
+   "awesome"
+  ],
+  "a": "You are welcome! Write if more questions come up."
+ },
+ {
+  "k": [
+   "bye",
+   "goodbye",
+   "see you",
+   "later"
+  ],
+  "a": "See you! You can call me again by clicking the little character."
+ },
+ {
+  "k": [
+   "joke",
+   "funny",
+   "make me laugh"
+  ],
+  "a": "An analyst walked into a bar and measured conversion: 100% of visitors ordered. The sample size was one."
+ },
+ {
+  "k": [
+   "yes",
+   "no",
+   "ok",
+   "okay",
+   "sure",
+   "got it"
+  ],
+  "a": "Okay. What else shall I tell you: experience, stack or projects?"
+ },
+ {
+  "k": [
+   "what is dfa",
+   "digital financial asset",
+   "dfa is"
+  ],
+  "a": "A DFA is a digital financial asset issued and recorded in an information system. EduToken was my project for Finopolis 365."
+ },
+ {
+  "k": [
+   "what is growth",
+   "growth analyst",
+   "what does growth"
+  ],
+  "a": "A growth analyst owns product growth: audience, channels, funnel, hypotheses and testing them. That is how I work at AIRuntime."
+ }
+]
