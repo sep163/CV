@@ -39,6 +39,18 @@
  },
  {
   "k": [
+   "account",
+   "accounts",
+   "youtube",
+   "instagram",
+   "reels",
+   "autoposting",
+   "auto-posting"
+  ],
+  "a": "I do not discuss this topic here. Ask me about experience, stack or projects instead."
+ },
+ {
+  "k": [
    "phone",
    "address",
    "where do you live",
@@ -562,12 +574,9 @@
  {
   "k": [
    "infoproduct",
-   "content",
-   "account",
-   "youtube",
-   "instagram"
+   "info product"
   ],
-  "a": "Among my own projects in the Product and growth block: infoproducts and content accounts with auto-posting."
+  "a": "Infoproducts for bloggers: a team project in the Product and growth block. Open the row to see what exactly we did."
  },
  {
   "k": [
